@@ -1,4 +1,4 @@
-import { addDays, isIsoDay, parseIsoDay, toIsoDay, todayIso } from './dates';
+import { addDays, isIsoDay, parseIsoDay, toIsoDay, todayIso } from './iso-day';
 
 describe('dates', () => {
   it('writes a date in the local time zone', () => {

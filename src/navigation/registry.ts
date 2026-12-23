@@ -1,4 +1,5 @@
 import { auditManifest } from '@/modules/Audit';
+import { carReservationManifest } from '@/modules/CarReservation';
 import { dataCustomerManifest } from '@/modules/DataCustomer';
 import { dataProductManifest } from '@/modules/DataProduct';
 import { laporanPenjualanManifest } from '@/modules/LaporanPenjualan';
@@ -32,6 +33,7 @@ export const moduleManifests: ModuleManifest[] = [
   marketingActivityManifest,
   marketingPromoManifest,
   meetingRoomManifest,
+  carReservationManifest,
   productBorrowingManifest,
   dataProductManifest,
   dataCustomerManifest,

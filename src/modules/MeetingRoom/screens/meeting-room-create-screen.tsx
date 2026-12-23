@@ -35,8 +35,8 @@ import {
   validateDraft,
   type Errors,
 } from '../create/draft';
-import { isIsoDay, todayIso } from '../create/dates';
-import { takenSlots } from '../create/slots';
+import { isIsoDay, todayIso } from '@/shared/utils/iso-day';
+import { takenSlots } from '@/shared/utils/time-slots';
 import { useCreateBooking } from '../hooks/use-create-booking';
 import { useMeetingRooms } from '../hooks/use-meeting-rooms';
 import { meetingRoomRoutes } from '../navigation/routes';

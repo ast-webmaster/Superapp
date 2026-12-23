@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { AppText, focusRing, IconButton, Icon } from '@/shared/ui';
 import { formatWeekday, formatWeekdayDate } from '@/shared/utils/format';
 
-import { addDays, parseIsoDay, todayIso } from '../create/dates';
+import { addDays, parseIsoDay, todayIso } from '@/shared/utils/iso-day';
 import { DaySheet } from './day-sheet';
 
 export interface DayBarProps {

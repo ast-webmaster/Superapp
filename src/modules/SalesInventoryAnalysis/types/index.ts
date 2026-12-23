@@ -25,6 +25,13 @@ export type InventoryRow = {
   /** Quantity sold per month, keyed by `Month.key`. */
   sales: Record<string, number>;
   total_sales: number;
+  /** Net sales in rupiah per month, keyed like `sales`. */
+  revenue: Record<string, number>;
+  total_revenue: number;
+  /** Stock available valued at the recent average net price. */
+  potential_revenue: number;
+  /** Stock on order that has not arrived. Not part of `moh` or `status`. */
+  incoming: number;
   avg_run_rate: number;
   /** Months on hand: `null` when nothing was sold. */
   moh: number | null;
@@ -33,9 +40,37 @@ export type InventoryRow = {
   action: string;
 };
 
+/** Stock value of one branch: what the run rate sells within the horizon, and what is left over. */
+export type StockHealthBranch = {
+  name: string;
+  covered_value: number;
+  excess_value: number;
+  stock_value: number;
+  monthly_sales: number;
+  /** Days of cover: `null` when the branch sold nothing. */
+  days: number | null;
+  unpriced_skus: number;
+};
+
+/** Share of the SKUs a branch sold that it still has in stock. */
+export type StockDiversityBranch = {
+  name: string;
+  sold_skus: number;
+  stocked_skus: number;
+  percent: number;
+};
+
+export type StockByBranch = {
+  branches: string[];
+  brands: { group: string; total: number; branches: Record<string, number> }[];
+};
+
 export type Inventory = {
   periode: { bulan: Month[]; start: string; end: string; months: number };
   rows: InventoryRow[];
+  stock_by_branch: StockByBranch;
+  health: { branch: StockHealthBranch[]; horizon_days: number };
+  diversity: { branch: StockDiversityBranch[] };
   /** Number of groups per status key. */
   summary: Record<string, number>;
   meta: {
@@ -109,6 +144,8 @@ export type DealerActivity = {
   mom: ActivityComparison;
   qoq: ActivityComparison;
   trend: ActivityTrendMonth[];
+  /** The same figures per calendar quarter, `trend_months` ÷ 3 of them; `key` is `2026-Q4`. */
+  trend_quarterly: ActivityTrendMonth[];
   meta: { last_posting_date: string | null; scope: string; trend_months: number };
 };
 
@@ -122,6 +159,26 @@ export type AchievementGroup = {
   linearity_percentage: number;
   gap_percentage: number | null;
   status: string;
+};
+
+export type GroupDealer = {
+  customer_code: string;
+  customer_name: string;
+  customer_city: string | null;
+  transaksi: number;
+  sales: number;
+  /** Share of the group's sales, not of the company's. */
+  percentage: number;
+};
+
+/** The dealers behind one group's achievement, biggest first. */
+export type GroupDealers = {
+  group: string;
+  acuan: { tanggal: string; periode: string };
+  total: number;
+  dealer_count: number;
+  dealers: GroupDealer[];
+  meta: { scope: string };
 };
 
 export type Achievement = {

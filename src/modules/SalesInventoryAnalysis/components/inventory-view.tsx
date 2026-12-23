@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { AppText, Badge, Chip, EmptyState } from '@/shared/ui';
-import { formatDateTime, formatMonth } from '@/shared/utils/format';
+import { formatCompactMoney, formatDateTime, formatMonth } from '@/shared/utils/format';
 
 import type { Inventory, InventoryRow } from '../types';
+import { BranchStock } from './branch-stock';
 import { formatMoh, formatNumber } from './number';
 import { SectionTitle, Stat } from './section-title';
 import { mohBadge } from './status';
@@ -36,6 +37,11 @@ function InventoryCard({
         <Stat label="Stock" value={formatNumber(row.stock_available)} />
         <Stat label="Run rate / month" value={formatNumber(row.avg_run_rate)} />
         <Stat label="Months on hand" value={formatMoh(row.moh)} />
+      </View>
+      <View className="flex-row gap-3">
+        <Stat label="Stock value" value={formatCompactMoney(row.potential_revenue)} />
+        <Stat label="Sales" value={formatCompactMoney(row.total_revenue)} />
+        <Stat label="Incoming" value={formatNumber(row.incoming)} />
       </View>
       <AppText variant="caption" tone="muted">
         {`Sold: ${sold.join(' · ')}`}
@@ -111,6 +117,7 @@ export function InventoryView({ data }: { data: Inventory }) {
       {rows.map((row) => (
         <InventoryCard key={row.group} row={row} months={bulan} />
       ))}
+      <BranchStock data={data} />
     </>
   );
 }

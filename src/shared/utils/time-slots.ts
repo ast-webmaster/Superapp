@@ -1,4 +1,5 @@
-import type { MeetingRoomBookingSummary } from '../types';
+/** Anything that occupies a stretch of one day, as HH:MM strings. */
+export type TimeRange = { start_time: string; end_time: string };
 
 /** "10:00 - 10:30" -> ["10:00", "10:30"]. */
 function bounds(slot: string): [string, string] {
@@ -11,9 +12,7 @@ export function slotStart(slot: string): string {
 }
 
 /** Slots that start before noon, then the rest of the day. A part with no slots is left out. */
-export function slotsByPartOfDay(
-  slots: readonly string[],
-): { label: string; slots: string[] }[] {
+export function slotsByPartOfDay(slots: readonly string[]): { label: string; slots: string[] }[] {
   const morning = slots.filter((slot) => slotStart(slot) < '12:00');
   const rest = slots.filter((slot) => slotStart(slot) >= '12:00');
   return [
@@ -23,19 +22,13 @@ export function slotsByPartOfDay(
 }
 
 /** The slot overlaps a booking. HH:MM strings compare correctly as text. */
-export function isSlotTaken(
-  slot: string,
-  bookings: readonly Pick<MeetingRoomBookingSummary, 'start_time' | 'end_time'>[],
-): boolean {
+export function isSlotTaken(slot: string, bookings: readonly TimeRange[]): boolean {
   const [start, end] = bounds(slot);
   return bookings.some((booking) => start < booking.end_time && end > booking.start_time);
 }
 
 /** Every slot of `all` that a booking already covers. */
-export function takenSlots(
-  all: readonly string[],
-  bookings: readonly Pick<MeetingRoomBookingSummary, 'start_time' | 'end_time'>[],
-): Set<string> {
+export function takenSlots(all: readonly string[], bookings: readonly TimeRange[]): Set<string> {
   return new Set(all.filter((slot) => isSlotTaken(slot, bookings)));
 }
 

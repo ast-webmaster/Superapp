@@ -12,4 +12,6 @@ export const salesInventoryAnalysisKeys = {
     [...salesInventoryAnalysisKeys.all, 'dealer-activity', selection] as const,
   achievement: (selection: AnalysisSelection) =>
     [...salesInventoryAnalysisKeys.all, 'achievement', selection] as const,
+  groupDealers: (group: string, selection: AnalysisSelection) =>
+    [...salesInventoryAnalysisKeys.all, 'group-dealers', group, selection] as const,
 };

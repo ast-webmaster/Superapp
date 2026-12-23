@@ -5,6 +5,7 @@ import type {
   AnalysisSelection,
   Achievement,
   DealerActivity,
+  GroupDealers,
   InactiveDealers,
   Inventory,
 } from '../types';
@@ -50,6 +51,14 @@ export const salesInventoryAnalysisApi = {
     (
       await apiClient.get<Achievement>(`${PATH}/sales/achievement-vs-target`, {
         query: selectionQuery(selection),
+        signal,
+      })
+    ).data,
+
+  groupDealers: async (group: string, selection: AnalysisSelection, signal?: AbortSignal) =>
+    (
+      await apiClient.get<GroupDealers>(`${PATH}/sales/group-dealers`, {
+        query: { group, ...selectionQuery(selection) },
         signal,
       })
     ).data,

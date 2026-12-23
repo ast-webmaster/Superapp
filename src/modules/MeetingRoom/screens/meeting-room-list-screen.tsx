@@ -12,7 +12,7 @@ import { DayBar } from '../components/day-bar';
 import { RoomListSkeleton } from '../components/meeting-room-skeletons';
 import { QueryStatus } from '../components/query-status';
 import { RoomCard } from '../components/room-card';
-import { todayIso } from '../create/dates';
+import { todayIso } from '@/shared/utils/iso-day';
 import { useMeetingRooms } from '../hooks/use-meeting-rooms';
 import { meetingRoomRoutes } from '../navigation/routes';
 

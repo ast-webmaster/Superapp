@@ -9,7 +9,7 @@ import {
   slotsByPartOfDay,
   slotStart,
   toggleSlot,
-} from '../create/slots';
+} from '@/shared/utils/time-slots';
 
 const PER_ROW = 4;
 
@@ -77,7 +77,10 @@ export function SlotPicker({
                         selected={selected.includes(slot)}
                         disabled={isTaken}
                         aria-label={isTaken ? `${slot}, already booked` : slot}
-                        accessibilityState={{ selected: selected.includes(slot), disabled: isTaken }}
+                        accessibilityState={{
+                          selected: selected.includes(slot),
+                          disabled: isTaken,
+                        }}
                         className={clsx('min-w-0 flex-1', isTaken && 'opacity-40')}
                         onPress={() => onChange(toggleSlot(selected, slot, slots))}
                       />

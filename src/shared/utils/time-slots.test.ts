@@ -6,7 +6,7 @@ import {
   rangeLabel,
   takenSlots,
   toggleSlot,
-} from './slots';
+} from './time-slots';
 
 const ALL = ['09:00 - 09:30', '09:30 - 10:00', '10:00 - 10:30', '10:30 - 11:00', '11:00 - 11:30'];
 const [S0, S1, S2, S3, S4] = ALL as [string, string, string, string, string];

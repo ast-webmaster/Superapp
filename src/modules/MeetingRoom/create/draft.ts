@@ -1,7 +1,7 @@
 import type { FieldErrors } from '@/core/errors';
 
 import type { BookingDraft, CreateBookingBody } from '../types';
-import { isConsecutive } from './slots';
+import { isConsecutive } from '@/shared/utils/time-slots';
 
 /** The one room that needs a special request (the server enforces it by this name). */
 export const SPECIAL_REQUEST_ROOM = 'LANTAI 5';

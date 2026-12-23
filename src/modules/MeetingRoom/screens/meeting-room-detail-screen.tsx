@@ -12,7 +12,7 @@ import { CancelAction, hasCancelAction } from '../components/cancel-action';
 import { BookingDetailSkeleton } from '../components/meeting-room-skeletons';
 import { QueryStatus } from '../components/query-status';
 import { statusBadge } from '../components/status';
-import { durationLabel } from '../create/slots';
+import { durationLabel } from '@/shared/utils/time-slots';
 import { useMeetingRoomBooking } from '../hooks/use-meeting-room-booking';
 import type { MeetingRoomBookingDetail } from '../types';
 

@@ -1,11 +1,19 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 
-import { AppText, Badge } from '@/shared/ui';
+import { AppText, Badge, SegmentedControl } from '@/shared/ui';
 import { formatCompactMoney, formatDate } from '@/shared/utils/format';
 
 import type { ActivityComparison, ActivityTrendMonth, DealerActivity } from '../types';
 import { formatNumber, formatSignedPercent } from './number';
 import { SectionTitle, Stat } from './section-title';
+
+const PERIODS = [
+  { value: 'month', label: 'By month' },
+  { value: 'quarter', label: 'By quarter' },
+] as const;
+
+type TrendPeriod = (typeof PERIODS)[number]['value'];
 
 function growthBadge(growth: number | null) {
   if (growth === null) return { label: 'No earlier data', tone: 'neutral' } as const;
@@ -80,8 +88,9 @@ function TrendRow({ month, max }: { month: ActivityTrendMonth; max: number }) {
 
 /** Dealers with a transaction this month and quarter against the one before, and the monthly trend. */
 export function ActivityView({ data }: { data: DealerActivity }) {
-  // Newest month first, like every other list in the app.
-  const trend = [...data.trend].reverse();
+  const [period, setPeriod] = useState<TrendPeriod>('month');
+  // Newest first, like every other list in the app.
+  const trend = [...(period === 'month' ? data.trend : data.trend_quarterly)].reverse();
   const max = Math.max(0, ...trend.map((month) => month.active_dealers));
 
   return (
@@ -91,7 +100,17 @@ export function ActivityView({ data }: { data: DealerActivity }) {
       </AppText>
       <ComparisonCard title="Month over month" data={data.mom} />
       <ComparisonCard title="Quarter over quarter" data={data.qoq} />
-      <SectionTitle title="Monthly trend" note={`Last ${data.meta.trend_months} months.`} />
+      <SectionTitle
+        title="Trend"
+        note={`Last ${data.meta.trend_months} months. A quarter counts each dealer once, not once per month.`}
+      />
+      <SegmentedControl
+        fullWidth
+        label="Trend by"
+        options={PERIODS}
+        value={period}
+        onChange={(value) => setPeriod(value as TrendPeriod)}
+      />
       <View className="gap-4 rounded-xl shadow-card bg-surface p-4">
         {trend.map((month) => (
           <TrendRow key={month.key} month={month} max={max} />

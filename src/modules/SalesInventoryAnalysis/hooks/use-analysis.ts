@@ -52,6 +52,16 @@ export function useAchievement() {
   });
 }
 
+/** The dealers behind one group's achievement. Requested only while its sheet is open. */
+export function useGroupDealers(group: string, enabled: boolean) {
+  const selection = useAnalysisSelection();
+  return useQuery({
+    queryKey: salesInventoryAnalysisKeys.groupDealers(group, selection),
+    queryFn: ({ signal }) => salesInventoryAnalysisApi.groupDealers(group, selection, signal),
+    enabled: enabled && group !== '',
+  });
+}
+
 /** The branch and brand choices and the status legend. Loaded when the screen opens. */
 export function useAnalysisFilters(enabled = true) {
   return useQuery({
