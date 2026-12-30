@@ -51,5 +51,5 @@ example
 #credential files
 superapp-credentials.json
 ast-superapp-firebase-adminsdk-fbsvc-6b44045a09.json
-
+superapp-project-*.json
 
