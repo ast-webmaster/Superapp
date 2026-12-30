@@ -1,0 +1,67 @@
+name: Deploy to production
+
+# Every push to master ships to production. If the native fingerprint already
+# has a production build, it goes out as an over-the-air update. Otherwise a new
+# build is made and submitted to Google Play.
+on:
+  push:
+    branches: ['master']
+
+jobs:
+  checks:
+    name: Lint, typecheck and test
+    type: custom
+    environment: production
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npx expo lint
+      - name: Test
+        run: npm test -- --ci
+
+  fingerprint:
+    name: Fingerprint
+    needs: [checks]
+    type: fingerprint
+    environment: production
+
+  get_android_build:
+    name: Check for existing Android build
+    needs: [fingerprint]
+    type: get-build
+    params:
+      fingerprint_hash: ${{ needs.fingerprint.outputs.android_fingerprint_hash }}
+      profile: production
+      wait_for_in_progress: true
+
+  build_android:
+    name: Build Android
+    needs: [get_android_build]
+    if: ${{ !needs.get_android_build.outputs.build_id }}
+    type: build
+    environment: production
+    params:
+      platform: android
+      profile: production
+
+  submit_android:
+    name: Submit Android
+    needs: [build_android]
+    type: submit
+    environment: production
+    params:
+      profile: production
+      build_id: ${{ needs.build_android.outputs.build_id }}
+
+  publish_android_update:
+    name: Publish Android update
+    needs: [get_android_build]
+    if: ${{ needs.get_android_build.outputs.build_id }}
+    type: update
+    environment: production
+    params:
+      channel: production
+      platform: android
