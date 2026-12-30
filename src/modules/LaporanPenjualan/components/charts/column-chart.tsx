@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText } from '@/shared/ui';
 import { formatCompactMoney, formatMoney } from '@/shared/utils/format';
 
-import { Reveal } from './reveal';
-import { niceMax } from './scale';
+import { Reveal, niceMax } from '@/shared/charts';
 
 const HEIGHT = 128;
 /** Room above the tallest column for its value. */
@@ -45,6 +44,7 @@ export interface ColumnChartProps {
 
 /** Soft rounded columns from one baseline, each with its value on the cap. */
 export function ColumnChart({ data, highlight, label }: ColumnChartProps) {
+  const colors = useColors();
   const [width, setWidth] = useState(0);
   const top = niceMax(Math.max(...data.map((column) => column.value), 0));
   const slot = data.length > 0 ? width / data.length : 0;

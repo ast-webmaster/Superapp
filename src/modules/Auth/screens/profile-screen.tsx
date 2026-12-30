@@ -5,12 +5,28 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuthStore, useCurrentUser, useRoles } from '@/core/auth';
+import { useThemeStore, type ThemePreference } from '@/core/theme';
 import { sizes } from '@/shared/theme/tokens';
-import { AppText, Avatar, Badge, ListGroup, ListRow, Screen, useConfirm } from '@/shared/ui';
+import {
+  AppText,
+  Avatar,
+  Badge,
+  ListGroup,
+  ListRow,
+  Screen,
+  SegmentedControl,
+  useConfirm,
+} from '@/shared/ui';
 import { formatRoles } from '@/shared/utils/format';
 
 import { AvatarEditButton } from '../components/avatar-edit-button';
 import { profilePhotoUri } from '../profile-photo';
+
+const THEME_OPTIONS = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+] as const;
 
 export function ProfileScreen() {
   const { bottom } = useSafeAreaInsets();
@@ -18,6 +34,8 @@ export function ProfileScreen() {
   const roleLabel = formatRoles(useRoles());
   const signOut = useAuthStore((state) => state.signOut);
   const [signingOut, setSigningOut] = useState(false);
+  const preference = useThemeStore((state) => state.preference);
+  const setPreference = useThemeStore((state) => state.setPreference);
   const name = user?.name ?? '';
 
   const confirm = useConfirm();
@@ -88,6 +106,19 @@ export function ProfileScreen() {
               onPress={askSignOut}
             />
           </ListGroup>
+        </View>
+
+        <View className="gap-2">
+          <AppText variant="label" tone="muted">
+            Appearance
+          </AppText>
+          <SegmentedControl
+            fullWidth
+            label="Theme"
+            options={THEME_OPTIONS}
+            value={preference}
+            onChange={(value) => void setPreference(value as ThemePreference)}
+          />
         </View>
 
         <AppText variant="caption" tone="muted" className="text-center">

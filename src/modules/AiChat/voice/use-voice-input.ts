@@ -42,8 +42,8 @@ export interface VoiceInput {
   cancel: () => void;
 }
 
-const PERMISSION_MESSAGE = 'Allow microphone access in Settings to use voice input.';
-const FAILED_MESSAGE = 'Voice input stopped. Try again.';
+const PERMISSION_MESSAGE = 'Izinkan akses mikrofon di Pengaturan untuk memakai input suara.';
+const FAILED_MESSAGE = 'Input suara berhenti. Coba lagi.';
 
 /**
  * Speech to text into the message field. What it hears is added after the text already typed

@@ -15,7 +15,7 @@ export function FailedSendRow({ error, onRestore }: FailedSendRowProps) {
       <View className="flex-row items-center gap-2">
         <Icon name="alert" size={16} color="danger" />
         <AppText variant="caption" tone="danger" className="shrink">
-          {error ?? 'Your message may not have been sent. Try again.'}
+          {error ?? 'Pesan Anda mungkin belum terkirim. Coba lagi.'}
         </AppText>
       </View>
       <Button variant="secondary" iconLeft="pencil" onPress={onRestore}>

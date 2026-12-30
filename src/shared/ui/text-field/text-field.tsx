@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import { useEffect, useId, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { Pressable, TextInput, View, type TextInputProps } from 'react-native';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 import { announce } from '../announce';
 import { focusRing } from '../focus';
@@ -42,6 +42,7 @@ export function TextField({
   'aria-label': ariaLabel,
   ...props
 }: TextFieldProps) {
+  const colors = useColors();
   const [focused, setFocused] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const messageId = useId();
@@ -64,7 +65,7 @@ export function TextField({
               ? 'border-primary'
               : variant === 'search'
                 ? 'border-transparent'
-                : 'border-border',
+                : 'border-field-line',
         )}>
         {icon ? <Icon name={icon} color={variant === 'search' ? 'ink-muted' : 'ink'} /> : null}
         <TextInput

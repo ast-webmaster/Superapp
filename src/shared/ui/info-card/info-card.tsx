@@ -30,7 +30,7 @@ export function InfoCard({ title, description, icon, className, ...props }: Info
         <Icon name={icon} color="primary" />
       </View>
       <View className="min-w-0 flex-1">
-        <AppText variant="info-title">{title}</AppText>
+        <AppText variant="module-title">{title}</AppText>
         <AppText variant="caption" tone="muted">
           {description}
         </AppText>

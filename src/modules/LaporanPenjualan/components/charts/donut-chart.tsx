@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText } from '@/shared/ui';
 
 import { formatShare, placeSlices, polar, sectorPath, spreadLabels, type Slice } from './donut';
-import { Reveal } from './reveal';
+import { Reveal } from '@/shared/charts';
 
 const HEIGHT = 224;
 /** The column each side keeps for its labels. */
@@ -26,6 +26,7 @@ const GAP = 4;
  * by a line of its own color. `label` and the slices are read out as one sentence by screen readers.
  */
 export function DonutChart({ slices, label }: { slices: Slice[]; label: string }) {
+  const colors = useColors();
   const [width, setWidth] = useState(0);
 
   const cx = width / 2;

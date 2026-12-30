@@ -29,7 +29,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { useReducedMotion } from '@/shared/hooks/use-reduced-motion';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 import { IconButton } from '../icon-button/icon-button';
 import { AppText } from '../text/text';
@@ -53,7 +53,6 @@ const PARKED = Math.max(Dimensions.get('window').width, Dimensions.get('window')
 
 const fill = { flex: 1 } as const;
 const noop = () => {};
-const scrim = { backgroundColor: colors.scrim };
 
 // What the sheet is doing, derived from `visible` and from whether it has been measured yet.
 const WAITING = 0;
@@ -115,6 +114,7 @@ export function Sheet({
   fullHeight = false,
 }: SheetProps) {
   const { top, bottom } = useSafeAreaInsets();
+  const scrim = { backgroundColor: useColors().scrim };
   const reducedMotion = useReducedMotion();
   const [mounted, setMounted] = useState(visible);
   // How far the sheet is pushed down from its open position. The scrim, the fade and the drag

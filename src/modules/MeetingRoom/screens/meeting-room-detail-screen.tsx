@@ -4,7 +4,8 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
-import { colors, sizes } from '@/shared/theme/tokens';
+import { sizes } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { Alert, AppText, Badge, Screen } from '@/shared/ui';
 import { formatDate, formatDateTime, formatSyncedAt } from '@/shared/utils/format';
 
@@ -63,6 +64,7 @@ function Summary({ detail }: { detail: MeetingRoomBookingDetail }) {
 }
 
 export function MeetingRoomDetailScreen() {
+  const colors = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
   const bookingId = Number(id);
   const { bottom } = useSafeAreaInsets();

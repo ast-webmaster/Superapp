@@ -81,7 +81,7 @@ beforeEach(() => {
 it('starts on a new, empty chat', async () => {
   await renderScreen();
 
-  expect(screen.getByText('Ask me anything')).toBeOnTheScreen();
+  expect(screen.getByText('Ada yang bisa saya bantu hari ini?')).toBeOnTheScreen();
 });
 
 it('shows a past chat with its messages and the day', async () => {
@@ -100,10 +100,10 @@ it('locks history and new chat while a message is on its way', async () => {
   });
   await renderScreen();
 
-  expect(screen.getByRole('button', { name: 'Chat history' })).toBeDisabled();
-  expect(screen.getByRole('button', { name: 'New chat' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Riwayat chat' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Chat baru' })).toBeDisabled();
   expect(screen.getByText('Lagi?')).toBeOnTheScreen();
-  expect(screen.getByText('Thinking')).toBeOnTheScreen();
+  expect(screen.getByText('Sedang berpikir')).toBeOnTheScreen();
 });
 
 it('puts a message that may not have arrived back in the field', async () => {
@@ -112,7 +112,7 @@ it('puts a message that may not have arrived back in the field', async () => {
 
   await fireEvent.press(screen.getByRole('button', { name: 'Edit and resend' }));
 
-  expect(screen.getByLabelText('Message').props.value).toBe('Coba lagi');
+  expect(screen.getByLabelText('Pertanyaan Anda').props.value).toBe('Coba lagi');
   expect(useAiChatStore.getState().failedDraft).toBeNull();
 });
 
@@ -121,9 +121,9 @@ it('waits for the chat to load before a message can be sent', async () => {
   api.messages.mockReturnValue(new Promise(() => {}));
   await renderScreen();
 
-  await fireEvent.changeText(screen.getByLabelText('Message'), 'Hi');
+  await fireEvent.changeText(screen.getByLabelText('Pertanyaan Anda'), 'Hi');
 
-  expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Kirim' })).toBeDisabled();
 });
 
 describe('clarifying question', () => {

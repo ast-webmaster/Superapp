@@ -5,7 +5,7 @@ import { PendingReply } from './pending-reply';
 it('says Thinking before the first step arrives', async () => {
   await render(<PendingReply steps={[]} />);
 
-  expect(screen.getByText('Thinking')).toBeTruthy();
+  expect(screen.getByText('Sedang berpikir')).toBeTruthy();
 });
 
 it('lists the steps the server reported', async () => {
@@ -20,5 +20,5 @@ it('lists the steps the server reported', async () => {
 
   expect(screen.getByText('Mengenali jenis pertanyaan')).toBeTruthy();
   expect(screen.getByText('Mencari data yang relevan')).toBeTruthy();
-  expect(screen.queryByText('Thinking')).toBeNull();
+  expect(screen.queryByText('Sedang berpikir')).toBeNull();
 });

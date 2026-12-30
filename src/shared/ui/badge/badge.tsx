@@ -21,7 +21,7 @@ const tones = {
 const sizes = {
   md: { container: 'min-h-8 px-3', icon: 16, text: 'caption' },
   sm: { container: 'min-h-6 px-2', icon: 12, text: 'label' },
-  xs: { container: 'min-h-3 px-1.5', icon: 10, text: 'micro' },
+  xs: { container: 'min-h-4 px-1.5', icon: 10, text: 'label' },
 } as const;
 
 export interface BadgeProps {

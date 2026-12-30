@@ -17,8 +17,8 @@ export function dayLabel(iso: string, now: Date = new Date()): string {
   const date = new Date(iso);
   const time = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
   const days = Math.round((startOfDay(now) - startOfDay(date)) / 86_400_000);
-  if (days === 0) return `Today · ${time}`;
-  if (days === 1) return `Yesterday · ${time}`;
+  if (days === 0) return `Hari ini · ${time}`;
+  if (days === 1) return `Kemarin · ${time}`;
   return `${formatWeekdayDate(date)} · ${time}`;
 }
 

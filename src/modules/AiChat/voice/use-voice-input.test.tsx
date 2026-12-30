@@ -71,18 +71,18 @@ it('hides the mic on a build without the speech module', async () => {
   nativeModule.mockReturnValue(null);
   await renderMic();
 
-  expect(screen.queryByRole('button', { name: 'Start voice input' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Tanya lewat suara' })).toBeNull();
 });
 
 it('says how to allow the microphone when permission is denied', async () => {
   speech.requestPermissionsAsync.mockResolvedValue({ granted: false });
   await renderMic();
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Start voice input' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Tanya lewat suara' }));
 
   await waitFor(() =>
     expect(
-      screen.getByText('Allow microphone access in Settings to use voice input.'),
+      screen.getByText('Izinkan akses mikrofon di Pengaturan untuk memakai input suara.'),
     ).toBeTruthy(),
   );
   expect(speech.start).not.toHaveBeenCalled();
@@ -91,7 +91,7 @@ it('says how to allow the microphone when permission is denied', async () => {
 it('listens in Indonesian and adds what it hears after the typed text', async () => {
   const onText = await renderMic('Cek');
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Start voice input' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Tanya lewat suara' }));
   await waitFor(() =>
     expect(speech.start).toHaveBeenCalledWith(
       expect.objectContaining({ lang: 'id-ID', interimResults: true }),
@@ -100,28 +100,28 @@ it('listens in Indonesian and adds what it hears after the typed text', async ()
   await emit('result', { isFinal: false, results: [{ transcript: 'halo' }] });
 
   expect(onText).toHaveBeenCalledWith('Cek halo');
-  expect(screen.getByRole('button', { name: 'Stop listening' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Berhenti mendengarkan' })).toBeTruthy();
 });
 
 it('tells the user when listening stops on an error', async () => {
   await renderMic();
-  await fireEvent.press(screen.getByRole('button', { name: 'Start voice input' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Tanya lewat suara' }));
   await waitFor(() => expect(speech.start).toHaveBeenCalled());
 
   await emit('error', { error: 'network', message: 'offline' });
 
-  expect(screen.getByText('Voice input stopped. Try again.')).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Start voice input' })).toBeTruthy();
+  expect(screen.getByText('Input suara berhenti. Coba lagi.')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Tanya lewat suara' })).toBeTruthy();
 });
 
 it('stays quiet when the user simply said nothing', async () => {
   await renderMic();
-  await fireEvent.press(screen.getByRole('button', { name: 'Start voice input' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Tanya lewat suara' }));
   await waitFor(() => expect(speech.start).toHaveBeenCalled());
 
   await emit('error', { error: 'no-speech', message: '' });
 
-  expect(screen.queryByText('Voice input stopped. Try again.')).toBeNull();
+  expect(screen.queryByText('Input suara berhenti. Coba lagi.')).toBeNull();
 });
 
 function CancelHarness({ onText }: { onText: (text: string) => void }) {
@@ -141,7 +141,7 @@ it('ignores what it hears after the message was sent', async () => {
       <CancelHarness onText={onText} />
     </ToastProvider>,
   );
-  await fireEvent.press(screen.getByRole('button', { name: 'Start voice input' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Tanya lewat suara' }));
   await waitFor(() => expect(speech.start).toHaveBeenCalled());
 
   await fireEvent.press(screen.getByText('cancel'));
@@ -149,7 +149,7 @@ it('ignores what it hears after the message was sent', async () => {
 
   expect(onText).not.toHaveBeenCalled();
   expect(abort).toHaveBeenCalled();
-  expect(screen.getByRole('button', { name: 'Start voice input' })).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Tanya lewat suara' })).toBeOnTheScreen();
 });
 
 it('recovers when the recognizer refuses to start', async () => {
@@ -158,23 +158,23 @@ it('recovers when the recognizer refuses to start', async () => {
   });
   await renderMic();
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Start voice input' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Tanya lewat suara' }));
 
   await waitFor(() =>
-    expect(screen.getByText('Voice input stopped. Try again.')).toBeOnTheScreen(),
+    expect(screen.getByText('Input suara berhenti. Coba lagi.')).toBeOnTheScreen(),
   );
-  expect(screen.getByRole('button', { name: 'Start voice input' })).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Tanya lewat suara' })).toBeOnTheScreen();
   expect(speech.listeners.result ?? []).toHaveLength(0);
 });
 
 it('points to Settings when the browser blocks the mic', async () => {
   await renderMic();
-  await fireEvent.press(screen.getByRole('button', { name: 'Start voice input' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Tanya lewat suara' }));
   await waitFor(() => expect(speech.start).toHaveBeenCalled());
 
   await emit('error', { error: 'not-allowed', message: '' });
 
   expect(
-    screen.getByText('Allow microphone access in Settings to use voice input.'),
+    screen.getByText('Izinkan akses mikrofon di Pengaturan untuk memakai input suara.'),
   ).toBeOnTheScreen();
 });

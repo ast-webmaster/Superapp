@@ -30,11 +30,11 @@ describe('newTraceId', () => {
 
 describe('dayLabel', () => {
   it('says Today with the time for today', () => {
-    expect(dayLabel(at(14, 14, 42), now)).toBe('Today · 14:42');
+    expect(dayLabel(at(14, 14, 42), now)).toBe('Hari ini · 14:42');
   });
 
   it('says Yesterday for the day before', () => {
-    expect(dayLabel(at(13, 9, 5), now)).toBe('Yesterday · 09:05');
+    expect(dayLabel(at(13, 9, 5), now)).toBe('Kemarin · 09:05');
   });
 
   it('gives the weekday and date for older days', () => {
@@ -50,21 +50,21 @@ describe('dayLabel', () => {
 describe('checkAttachment', () => {
   it('allows at most 3 files', () => {
     const three = [file('a.pdf'), file('b.pdf'), file('c.pdf')];
-    expect(checkAttachment(file('d.pdf'), three)).toBe('You can attach up to 3 files.');
+    expect(checkAttachment(file('d.pdf'), three)).toBe('Anda bisa melampirkan hingga 3 file.');
   });
 
   it('refuses a type the server does not read', () => {
     expect(checkAttachment(file('x.exe'), [])).toBe(
-      'This file type is not supported. Use pdf, png, jpg, docx or xlsx.',
+      'Jenis file ini tidak didukung. Gunakan pdf, png, jpg, docx atau xlsx.',
     );
   });
 
   it('refuses a file over 10 MB', () => {
-    expect(checkAttachment(file('big.pdf', 11 * MB), [])).toBe('Files can be up to 10 MB.');
+    expect(checkAttachment(file('big.pdf', 11 * MB), [])).toBe('File maksimal 10 MB.');
   });
 
   it('refuses an image over 5 MB, whatever the case of its extension', () => {
-    expect(checkAttachment(file('photo.PNG', 6 * MB), [])).toBe('Images can be up to 5 MB.');
+    expect(checkAttachment(file('photo.PNG', 6 * MB), [])).toBe('Gambar maksimal 5 MB.');
   });
 
   it('accepts a valid file', () => {

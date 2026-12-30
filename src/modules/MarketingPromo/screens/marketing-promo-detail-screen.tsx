@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { toAppError } from '@/core/errors';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
-import { colors, sizes } from '@/shared/theme/tokens';
+import { sizes } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { Alert, Button, EmptyState, IconButton, Screen } from '@/shared/ui';
 import { formatSyncedAt } from '@/shared/utils/format';
 
@@ -24,6 +25,7 @@ import { useMarketingPromo } from '../hooks/use-marketing-promo';
 import { useMarketingPromoFile } from '../hooks/use-marketing-promo-file';
 
 export function MarketingPromoDetailScreen() {
+  const colors = useColors();
   const { id, kind: kindParam } = useLocalSearchParams<{ id: string; kind?: string }>();
   // A document lives in one group; the route names it, and Single is the default.
   const kind = kindParam === 'combination' ? 'combination' : 'single';

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText, type AppTextProps } from '@/shared/ui';
 
 import type { Achievement } from '../types';
@@ -18,6 +18,7 @@ export const trendLooks = {
 
 /** The top of a ticker tile: the name, the amount, and the share of the target with an arrow. */
 export function TickerFigures({ name, achievement }: { name: string; achievement: Achievement }) {
+  const colors = useColors();
   const look = trendLooks[levelTrend(achievement.level)];
 
   return (

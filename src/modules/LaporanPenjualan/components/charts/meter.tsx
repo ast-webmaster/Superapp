@@ -1,8 +1,9 @@
 import { Animated, View } from 'react-native';
 
-import { colors, radiusPill, type ColorToken } from '@/shared/theme/tokens';
+import { radiusPill, type ColorToken } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
-import { useReveal } from './use-reveal';
+import { useReveal } from '@/shared/charts';
 
 export interface MeterProps {
   /** Share of the target reached, 0–100 and beyond; the bar stops at full. */
@@ -16,6 +17,7 @@ export interface MeterProps {
  * beside it states the percentage in text, so screen readers skip it.
  */
 export function Meter({ percentage, fill: fillColor = 'primary' }: MeterProps) {
+  const colors = useColors();
   const fill = Math.min(Math.max(percentage, 0), 100);
   const progress = useReveal(fill, { layout: true });
 

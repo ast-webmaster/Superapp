@@ -1,96 +1,62 @@
-import { useState, type JSX } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Chip, ListToolbar, Screen } from '@/shared/ui';
+import { Chip, ListToolbar, Screen, SegmentedControl } from '@/shared/ui';
 
-import { ActivityView } from '../components/activity-view';
 import { FilterSheet } from '../components/filter-sheet';
-import { InactiveView } from '../components/inactive-view';
-import { InventoryView } from '../components/inventory-view';
-import { QueryView } from '../components/query-view';
-import { TargetView } from '../components/target-view';
-import {
-  useAchievement,
-  useDealerActivity,
-  useInactiveDealers,
-  useInventory,
-} from '../hooks/use-analysis';
+import { InventoryTab } from '../components/inventory-tab';
+import { SalesTab } from '../components/sales-tab';
 import { useSalesInventoryAnalysisFilter } from '../store/salesInventoryAnalysisFilterStore';
+import type { Tipe } from '../types';
 
-const VIEWS = [
-  { key: 'inventory', label: 'Inventory' },
-  { key: 'target', label: 'Target' },
-  { key: 'activity', label: 'Activity' },
-  { key: 'inactive', label: 'Inactive dealers' },
+const TABS = [
+  { value: 'sales', label: 'Sales', icon: 'chart' },
+  { value: 'inventory', label: 'Inventory', icon: 'box' },
 ] as const;
 
-type ViewKey = (typeof VIEWS)[number]['key'];
+const PERIODS: { value: Tipe; label: string }[] = [
+  { value: 'monthly', label: 'Monthly' },
+  { value: 'quarterly', label: 'Quarterly' },
+];
 
-// One component per view, so only the open view runs its query.
-function InventoryTab() {
-  return (
-    <QueryView query={useInventory()} subject="inventory">
-      {(data) => <InventoryView data={data} />}
-    </QueryView>
-  );
-}
-
-function TargetTab() {
-  return (
-    <QueryView query={useAchievement()} subject="achievement">
-      {(data) => <TargetView data={data} />}
-    </QueryView>
-  );
-}
-
-function ActivityTab() {
-  return (
-    <QueryView query={useDealerActivity()} subject="dealer activity">
-      {(data) => <ActivityView data={data} />}
-    </QueryView>
-  );
-}
-
-function InactiveTab() {
-  return (
-    <QueryView query={useInactiveDealers()} subject="inactive dealers">
-      {(data) => <InactiveView data={data} />}
-    </QueryView>
-  );
-}
-
-const TABS: Record<ViewKey, () => JSX.Element> = {
-  inventory: InventoryTab,
-  target: TargetTab,
-  activity: ActivityTab,
-  inactive: InactiveTab,
-};
+type TabKey = (typeof TABS)[number]['value'];
 
 export function SalesInventoryAnalysisScreen() {
-  const [view, setView] = useState<ViewKey>('inventory');
+  const [tab, setTab] = useState<TabKey>('sales');
+  const [tipe, setTipe] = useState<Tipe>('monthly');
   const [filtering, setFiltering] = useState(false);
   const branchCount = useSalesInventoryAnalysisFilter((state) => state.branch.length);
   const brandCount = useSalesInventoryAnalysisFilter((state) => state.brand.length);
-  const Tab = TABS[view];
 
   return (
     <Screen>
       <FilterSheet visible={filtering} onClose={() => setFiltering(false)} />
-      <View className="pb-4 pt-2">
+      <View className="gap-3 pb-4 pt-2">
+        <SegmentedControl
+          fullWidth
+          label="Analysis"
+          className="mx-5 self-auto"
+          options={TABS}
+          value={tab}
+          onChange={(value) => setTab(value as TabKey)}
+        />
         <ListToolbar
           onFilter={() => setFiltering(true)}
           filterCount={(branchCount > 0 ? 1 : 0) + (brandCount > 0 ? 1 : 0)}>
-          {VIEWS.map((item) => (
-            <Chip
-              key={item.key}
-              label={item.label}
-              selected={view === item.key}
-              onPress={() => setView(item.key)}
-            />
-          ))}
+          {/* The period is for the Sales tab only: stock has its own months. */}
+          {tab === 'sales'
+            ? PERIODS.map((period) => (
+                <Chip
+                  key={period.value}
+                  label={period.label}
+                  selected={tipe === period.value}
+                  onPress={() => setTipe(period.value)}
+                />
+              ))
+            : null}
         </ListToolbar>
       </View>
-      <Tab />
+      {tab === 'sales' ? <SalesTab tipe={tipe} /> : <InventoryTab />}
     </Screen>
   );
 }

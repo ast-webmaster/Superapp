@@ -2,10 +2,10 @@ import { useId, useState } from 'react';
 import { View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { colors, type ColorToken } from '@/shared/theme/tokens';
+import { type ColorToken } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
-import { Reveal } from './reveal';
-import { smoothArea, smoothLine } from './smooth-path';
+import { Reveal, smoothArea, smoothLine } from '@/shared/charts';
 
 /** Room so the stroke is not clipped at the top and bottom. */
 const PAD_Y = 4;
@@ -22,6 +22,7 @@ export interface SparklineProps {
  * ticker. Decorative: the amount above it is the information, so screen readers skip it.
  */
 export function Sparkline({ values, color, height }: SparklineProps) {
+  const colors = useColors();
   const [width, setWidth] = useState(0);
   const gradientId = `spark-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const stroke = colors[color];

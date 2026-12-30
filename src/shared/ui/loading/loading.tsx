@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { ActivityIndicator, View } from 'react-native';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 export interface LoadingProps {
   /** Read out by screen readers. */
@@ -11,6 +11,7 @@ export interface LoadingProps {
 
 /** Centered spinner. Pass `flex-1` in `className` to fill a screen. */
 export function Loading({ label = 'Loading', className }: LoadingProps) {
+  const colors = useColors();
   return (
     <View
       accessible

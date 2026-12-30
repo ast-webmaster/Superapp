@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { toAppError } from '@/core/errors';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
-import { colors, sizes } from '@/shared/theme/tokens';
+import { sizes } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { Alert, Button, EmptyState, Screen } from '@/shared/ui';
 import { formatSyncedAt } from '@/shared/utils/format';
 
@@ -23,6 +24,7 @@ import { usePurchaseRequest } from '../hooks/use-purchase-request';
 import { usePurchaseRequestFile } from '../hooks/use-purchase-request-file';
 
 export function PurchaseRequestDetailScreen() {
+  const colors = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { bottom } = useSafeAreaInsets();
   const online = useIsOnline();

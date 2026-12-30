@@ -49,7 +49,7 @@ export function LoginScreen() {
 
   return (
     <Screen variant="plain">
-      <StatusBar style="dark" />
+      <StatusBar style="auto" />
       <ScrollView
         bounces={false}
         contentContainerClassName="gap-1 px-5"

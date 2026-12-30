@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import type { DealerActivity, InactiveDealers, Inventory } from '../types';
-import { ActivityView } from './activity-view';
+import type { InactiveDealers, Inventory } from '../types';
 import { InactiveView } from './inactive-view';
 import { InventoryView } from './inventory-view';
 
@@ -76,13 +75,24 @@ const inventory: Inventory = {
 describe('InventoryView', () => {
   it('narrows the groups to the chosen status', async () => {
     await render(<InventoryView data={inventory} />);
-    expect(screen.getByText('ASUS NB')).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^ASUS NB, Normal/)).toBeOnTheScreen();
     expect(screen.getByText('LOGITECH')).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'No Movement 1' }));
 
-    expect(screen.queryByText('ASUS NB')).not.toBeOnTheScreen();
+    expect(screen.queryByLabelText(/^ASUS NB, Normal/)).not.toBeOnTheScreen();
     expect(screen.getByText('LOGITECH')).toBeOnTheScreen();
+  });
+
+  it('filters the groups from a status card and again to clear it', async () => {
+    await render(<InventoryView data={inventory} />);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'No Movement, 1 brand groups' }));
+    expect(screen.queryByLabelText(/^ASUS NB, Normal/)).not.toBeOnTheScreen();
+    expect(screen.getByText('LOGITECH')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'No Movement, 1 brand groups' }));
+    expect(screen.getByLabelText(/^ASUS NB, Normal/)).toBeOnTheScreen();
   });
 
   it('says when the stock was last updated', async () => {
@@ -107,8 +117,9 @@ describe('InventoryView', () => {
     expect(
       screen.getByText('2 SKUs have no price and are left out of the value.'),
     ).toBeOnTheScreen();
-    expect(screen.getByText('3 of 4 sold SKUs in stock')).toBeOnTheScreen();
-    expect(screen.getByLabelText('100-Jakarta, 90 units')).toBeOnTheScreen();
+    expect(screen.getByText('1 of 4 sold SKUs out of stock')).toBeOnTheScreen();
+    expect(screen.getByText('1 out (25%)')).toBeOnTheScreen();
+    expect(screen.getByLabelText('ASUS NB, 100-Jakarta, 90 units')).toBeOnTheScreen();
   });
 });
 
@@ -145,50 +156,40 @@ describe('InactiveView', () => {
     expect(screen.queryByText('PT Dua')).not.toBeOnTheScreen();
   });
 
+  it('regroups the dealers by brand', async () => {
+    const withItems = {
+      ...inactive,
+      branches: [
+        {
+          branch: 'JAKARTA',
+          dealer_count: 1,
+          dealers: [
+            {
+              ...dealer('JAKARTA', 'PT Satu'),
+              items: [
+                {
+                  group: 'ASUS NB',
+                  batas_label: '3 bulan',
+                  cutoff: '2026-08-21',
+                  last_posting_date: '2026-06-01',
+                  hari_tanpa_transaksi: 144,
+                  jumlah_transaksi: 2,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    await render(<InactiveView data={withItems} />);
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'By brand' }));
+
+    expect(screen.getByRole('button', { name: 'ASUS NB, 1 dealers' })).toBeOnTheScreen();
+  });
+
   it('explains an empty analysis when no brand group has a limit', async () => {
     await render(<InactiveView data={{ ...inactive, groups: [], branches: [] }} />);
     expect(screen.getByText('No transaction limit set')).toBeOnTheScreen();
-  });
-});
-
-const period = (label: string) => ({ label, start: '2026-01-01', end: '2026-01-31' });
-const comparison = {
-  current: period('Nov 2026'),
-  previous: period('Okt 2026'),
-  active: { current: 48, previous: 60, change: -12, growth: -20 },
-  new: 5,
-  repeat: 43,
-  lost: 17,
-};
-
-const activity: DealerActivity = {
-  acuan: { tanggal: '2026-11-21' },
-  mom: comparison,
-  qoq: comparison,
-  trend: [
-    {
-      key: '2026-11',
-      label: 'Nov 2026',
-      active_dealers: 48,
-      sales: 9e8,
-      sales_per_dealer: 1.875e7,
-    },
-  ],
-  trend_quarterly: [
-    { key: '2026-Q4', label: 'Q4 2026', active_dealers: 85, sales: 2.1e9, sales_per_dealer: null },
-  ],
-  meta: { last_posting_date: null, scope: 'All', trend_months: 12 },
-};
-
-describe('ActivityView', () => {
-  it('switches the trend between months and quarters', async () => {
-    await render(<ActivityView data={activity} />);
-    expect(screen.getByText('48 dealers')).toBeOnTheScreen();
-    expect(screen.queryByText('85 dealers')).not.toBeOnTheScreen();
-
-    await fireEvent.press(screen.getByRole('radio', { name: 'By quarter' }));
-
-    expect(screen.getByText('85 dealers')).toBeOnTheScreen();
-    expect(screen.queryByText('48 dealers')).not.toBeOnTheScreen();
   });
 });

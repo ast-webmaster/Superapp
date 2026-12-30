@@ -8,6 +8,7 @@ import { AppProviders } from './app-providers';
 // expo-router does not load under jest here; only the providers inside the theme are under test.
 jest.mock('expo-router', () => ({
   DefaultTheme: { colors: {} },
+  DarkTheme: { colors: {} },
   ThemeProvider: ({ children }: { children: unknown }) => children,
 }));
 jest.mock('./query-client', () => {

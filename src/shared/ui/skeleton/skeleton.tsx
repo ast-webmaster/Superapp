@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Platform, View } from 'react-native';
 
 import { useReducedMotion } from '@/shared/hooks/use-reduced-motion';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 const PULSE_MS = 800;
 const PULSE_LOW = 0.45;
@@ -15,6 +15,7 @@ export interface SkeletonProps {
 
 /** One placeholder block that pulses. Decorative: wrap blocks in a `SkeletonGroup`. */
 export function Skeleton({ className }: SkeletonProps) {
+  const colors = useColors();
   const reducedMotion = useReducedMotion();
   const [opacity] = useState(() => new Animated.Value(1));
 

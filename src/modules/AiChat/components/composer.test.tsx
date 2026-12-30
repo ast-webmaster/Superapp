@@ -46,14 +46,14 @@ it('shows the mic beside attach and a disabled send when there is nothing to sen
   const { onSend } = await renderComposer();
 
   expect(screen.getByText('mic-slot')).toBeTruthy();
-  await fireEvent.press(screen.getByRole('button', { name: 'Send' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Kirim' }));
   expect(onSend).not.toHaveBeenCalled();
 });
 
 it('sends the text', async () => {
   const { onSend } = await renderComposer({ value: 'Hi' });
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Send' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Kirim' }));
 
   expect(onSend).toHaveBeenCalled();
 });
@@ -69,21 +69,21 @@ it('leaves the whole send button to one press handler', async () => {
     node.children.flatMap((child) =>
       typeof child === 'string' ? [] : [child.props.className ?? '', ...classesInside(child)],
     );
-  const send = screen.getByRole('button', { name: 'Send' }) as unknown as Node;
+  const send = screen.getByRole('button', { name: 'Kirim' }) as unknown as Node;
   expect(classesInside(send).filter((name) => /\bactive:/.test(name))).toEqual([]);
 });
 
 it('can send files without text', async () => {
   await renderComposer({ files: [file('a.pdf')] });
 
-  expect(screen.getByRole('button', { name: 'Send' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Kirim' })).toBeTruthy();
 });
 
 it('cannot send offline and says why', async () => {
   online.mockReturnValue(false);
   const { onSend } = await renderComposer({ value: 'Hi' });
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Send' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Kirim' }));
 
   expect(onSend).not.toHaveBeenCalled();
   expect(screen.getByText('You are offline. Connect to send a message.')).toBeTruthy();
@@ -92,7 +92,7 @@ it('cannot send offline and says why', async () => {
 it('cannot send while the last message is on its way', async () => {
   const { onSend } = await renderComposer({ value: 'Hi', busy: true });
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Send' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Kirim' }));
 
   expect(onSend).not.toHaveBeenCalled();
 });
@@ -103,9 +103,11 @@ it('refuses a fourth file', async () => {
     files: [file('a.pdf'), file('b.pdf'), file('c.pdf')],
   });
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Attach file' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Lampirkan file' }));
 
-  await waitFor(() => expect(screen.getByText('You can attach up to 3 files.')).toBeTruthy());
+  await waitFor(() =>
+    expect(screen.getByText('Anda bisa melampirkan hingga 3 file.')).toBeTruthy(),
+  );
   expect(onChangeFiles).not.toHaveBeenCalled();
 });
 
@@ -113,7 +115,7 @@ it('adds a valid file', async () => {
   pick.mockResolvedValueOnce(file('b.pdf'));
   const { onChangeFiles } = await renderComposer({ files: [file('a.pdf')] });
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Attach file' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Lampirkan file' }));
 
   await waitFor(() => expect(onChangeFiles).toHaveBeenCalledWith([file('a.pdf'), file('b.pdf')]));
 });
@@ -121,7 +123,7 @@ it('adds a valid file', async () => {
 it('removes a file', async () => {
   const { onChangeFiles } = await renderComposer({ files: [file('a.pdf'), file('b.pdf')] });
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Remove a.pdf' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Hapus a.pdf' }));
 
   expect(onChangeFiles).toHaveBeenCalledWith([file('b.pdf')]);
 });
@@ -129,7 +131,7 @@ it('removes a file', async () => {
 it('holds send while listening, even once words fill the field', async () => {
   const { onSend } = await renderComposer({ value: 'halo', listening: true });
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Send' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Kirim' }));
 
   expect(screen.getByText('mic-slot')).toBeOnTheScreen();
   expect(onSend).not.toHaveBeenCalled();

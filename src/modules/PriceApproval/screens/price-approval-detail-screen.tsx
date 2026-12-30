@@ -3,7 +3,8 @@ import { RefreshControl, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { toAppError } from '@/core/errors';
-import { colors, sizes } from '@/shared/theme/tokens';
+import { sizes } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { Alert, Button, EmptyState, Screen } from '@/shared/ui';
 import { formatSyncedAt } from '@/shared/utils/format';
 
@@ -19,6 +20,7 @@ import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { usePriceApproval } from '../hooks/use-price-approval';
 
 export function PriceApprovalDetailScreen() {
+  const colors = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { bottom } = useSafeAreaInsets();
   const online = useIsOnline();

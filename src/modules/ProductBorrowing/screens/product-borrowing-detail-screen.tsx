@@ -3,7 +3,8 @@ import { RefreshControl, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
-import { colors, sizes } from '@/shared/theme/tokens';
+import { sizes } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { Alert, Screen } from '@/shared/ui';
 import { formatSyncedAt } from '@/shared/utils/format';
 
@@ -21,6 +22,7 @@ import { useProductBorrowing } from '../hooks/use-product-borrowing';
 import { useProductBorrowingPdf } from '../hooks/use-product-borrowing-pdf';
 
 export function ProductBorrowingDetailScreen() {
+  const colors = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { bottom } = useSafeAreaInsets();
   const online = useIsOnline();

@@ -23,6 +23,7 @@ export const colors = {
   'ground-glow': '#d6e8ed',
   'surface-gray': '#f7f7f7',
   border: '#e6e6e6',
+  'field-line': '#8c8c8c',
   'ink-raised': '#282828',
   'ink-line': '#3f3f3f',
   'on-ink-muted': '#adadad',
@@ -41,6 +42,45 @@ export const colors = {
 } as const;
 
 export type ColorToken = keyof typeof colors;
+
+/** The `@media (prefers-color-scheme: dark)` block of global.css: only the tokens that change. */
+export const darkOverrides = {
+  primary: '#f2f2f2',
+  'primary-pressed': '#d9d9d9',
+  'on-primary': '#121212',
+  'primary-soft': '#2c2c2c',
+  highlight: '#3a3a3a',
+  accent: '#5c671a',
+  'accent-soft': '#76832a',
+  hazel: '#6b5a34',
+  'chart-first': '#c5d26b',
+  'chart-second': '#a8b34c',
+  'chart-third': '#849030',
+  'chart-fourth': '#6b7720',
+  'ground-glow': '#1c2a2e',
+  ink: '#f2f2f2',
+  'ink-muted': '#a3a3a3',
+  surface: '#1e1e1e',
+  ground: '#121212',
+  'surface-gray': '#2a2a2a',
+  border: '#333333',
+  scrim: 'rgba(0, 0, 0, 0.6)',
+  glass: 'rgba(30, 30, 30, 0.7)',
+  'control-off': '#6b6b6b',
+  success: '#6fd39b',
+  'success-bg': '#14301f',
+  danger: '#ff8a80',
+  'danger-bg': '#3a1814',
+  warning: '#f2c14e',
+  'warning-bg': '#3a2d0c',
+  blue: '#8fb0ff',
+  'blue-soft': '#172342',
+  'ink-raised': '#f2f2f2',
+  'ink-line': '#d4d4d4',
+  'on-ink-muted': '#5c5c5c',
+} as const satisfies Partial<Record<ColorToken, string>>;
+
+export const darkColors: Record<ColorToken, string> = { ...colors, ...darkOverrides };
 
 /** Sizes that native logic needs as numbers, such as the safe-area maths for the tab bar. */
 export const sizes = {

@@ -31,18 +31,18 @@ export function SessionSheet({ visible, onClose, onOpen }: SessionSheetProps) {
 
   const askDelete = (uuid: string) =>
     confirm({
-      title: 'Delete this chat?',
-      message: 'The messages and files in it are removed.',
-      confirmLabel: 'Delete',
+      title: 'Hapus chat ini?',
+      message: 'Pesan dan file di dalamnya akan dihapus.',
+      confirmLabel: 'Hapus',
       destructive: true,
-      success: { title: 'Chat deleted' },
+      success: { title: 'Chat dihapus' },
       onConfirm: () => remove.mutateAsync(uuid),
     });
 
   let body;
   if (sessions.isPending) {
     body = (
-      <SkeletonGroup label="Loading chats">
+      <SkeletonGroup label="Memuat chat">
         <Skeleton className="h-14 rounded-xl" />
         <Skeleton className="h-14 rounded-xl" />
         <Skeleton className="h-14 rounded-xl" />
@@ -50,17 +50,20 @@ export function SessionSheet({ visible, onClose, onOpen }: SessionSheetProps) {
     );
   } else if (sessions.isError && !sessions.data) {
     body = (
-      <EmptyState
-        icon="alert"
-        title="Could not load your chats"
-        description={sessions.error.message}>
+      <EmptyState icon="alert" title="Chat tidak bisa dimuat" description={sessions.error.message}>
         <Button variant="secondary" onPress={() => void sessions.refetch()}>
           Try again
         </Button>
       </EmptyState>
     );
   } else if (sessions.data.length === 0) {
-    body = <EmptyState icon="chat" title="No chats yet" description="Your chats will show here." />;
+    body = (
+      <EmptyState
+        icon="chat"
+        title="Belum ada chat"
+        description="Mulai dengan mengetik pertanyaan."
+      />
+    );
   } else {
     body = (
       <>
@@ -79,7 +82,7 @@ export function SessionSheet({ visible, onClose, onOpen }: SessionSheetProps) {
               <IconButton
                 icon="x"
                 size="xs"
-                label={`Delete ${session.title}`}
+                label={`Hapus ${session.title}`}
                 disabled={remove.isPending}
                 onPress={() => askDelete(session.uuid)}
               />
@@ -94,7 +97,7 @@ export function SessionSheet({ visible, onClose, onOpen }: SessionSheetProps) {
   }
 
   return (
-    <Sheet visible={visible} title="Chat history" onClose={onClose} fullHeight>
+    <Sheet visible={visible} title="Riwayat chat" onClose={onClose} fullHeight>
       {body}
     </Sheet>
   );

@@ -26,7 +26,7 @@ export function AttachmentChip({ name, onPress, onRemove }: AttachmentChipProps)
       {onPress ? (
         <Pressable
           role="button"
-          aria-label={`Download ${name}`}
+          aria-label={`Unduh ${name}`}
           onPress={onPress}
           hitSlop={8}
           className={`shrink active:opacity-70 ${focusRing}`}>
@@ -36,7 +36,7 @@ export function AttachmentChip({ name, onPress, onRemove }: AttachmentChipProps)
         <View className="shrink">{body}</View>
       )}
       {onRemove ? (
-        <IconButton icon="x" size="xs" label={`Remove ${name}`} onPress={onRemove} />
+        <IconButton icon="x" size="xs" label={`Hapus ${name}`} onPress={onRemove} />
       ) : null}
     </View>
   );

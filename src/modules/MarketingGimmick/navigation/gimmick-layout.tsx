@@ -1,13 +1,14 @@
 import { Stack } from 'expo-router/stack';
 
 import { morphScreenOptions } from '@/shared/motion/morph';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { renderTopAppBar } from '@/shared/ui';
 
 import { flows } from '../flows';
 import type { GimmickFlow } from '../types';
 
 export function GimmickLayout({ flow: flowKey }: { flow: GimmickFlow }) {
+  const colors = useColors();
   const flow = flows[flowKey];
 
   return (

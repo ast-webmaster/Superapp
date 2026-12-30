@@ -16,7 +16,7 @@ it('offers the Excel download when the answer is exportable', async () => {
   const onExport = jest.fn();
   await render(<AssistantCard message={reply({ exportable: true })} onExport={onExport} />);
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Download Excel' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Unduh Excel' }));
 
   expect(onExport).toHaveBeenCalled();
 });
@@ -24,7 +24,7 @@ it('offers the Excel download when the answer is exportable', async () => {
 it('has no download when the answer is not exportable', async () => {
   await render(<AssistantCard message={reply({ exportable: false })} onExport={jest.fn()} />);
 
-  expect(screen.queryByText('Download Excel')).toBeNull();
+  expect(screen.queryByText('Unduh Excel')).toBeNull();
 });
 
 it('shows assumptions', async () => {
@@ -42,13 +42,13 @@ it('offers the options of a clarifying question and sends the picked one', async
   const onChoose = jest.fn();
   await render(<AssistantCard message={clarify} onChoose={onChoose} />);
 
-  expect(screen.getByRole('button', { name: 'Send answer' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Kirim jawaban' })).toBeDisabled();
 
   await fireEvent.press(screen.getByRole('radio', { name: 'Pencapaian target Juni' }));
   expect(screen.getByRole('radio', { name: 'Pencapaian target Juni' })).toBeChecked();
   expect(screen.getByRole('radio', { name: 'Penjualan Juni' })).not.toBeChecked();
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Send answer' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Kirim jawaban' }));
 
   expect(onChoose).toHaveBeenCalledWith('Pencapaian target Juni');
 });
@@ -69,7 +69,7 @@ describe('suggestion chips', () => {
     const onChoose = jest.fn();
     await render(<AssistantCard message={followUp} onChoose={onChoose} />);
 
-    expect(screen.getByText('Follow-up questions')).toBeTruthy();
+    expect(screen.getByText('Pertanyaan lanjutan')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Tampilkan per cabang' }));
 
     expect(onChoose).toHaveBeenCalledWith('Tampilkan per cabang');
@@ -84,7 +84,7 @@ describe('suggestion chips', () => {
       />,
     );
 
-    expect(screen.getByText('Try asking:')).toBeTruthy();
+    expect(screen.getByText('Coba tanyakan:')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Stok per gudang' })).toBeTruthy();
   });
 
@@ -92,13 +92,13 @@ describe('suggestion chips', () => {
     await render(<AssistantCard message={followUp} />);
 
     expect(screen.queryByText('Bandingkan dengan bulan lalu')).toBeNull();
-    expect(screen.queryByText('Follow-up questions')).toBeNull();
+    expect(screen.queryByText('Pertanyaan lanjutan')).toBeNull();
   });
 
   it('shows no chips when there are no suggestions', async () => {
     await render(<AssistantCard message={reply({ type: 'data_query' })} onChoose={jest.fn()} />);
 
-    expect(screen.queryByText('Follow-up questions')).toBeNull();
+    expect(screen.queryByText('Pertanyaan lanjutan')).toBeNull();
   });
 
   it('keeps the radio options of a clarifying question, not chips', async () => {
@@ -106,7 +106,7 @@ describe('suggestion chips', () => {
 
     expect(screen.getAllByRole('radio')).toHaveLength(2);
     expect(screen.queryByRole('button', { name: 'Penjualan Juni' })).toBeNull();
-    expect(screen.queryByText('Follow-up questions')).toBeNull();
+    expect(screen.queryByText('Pertanyaan lanjutan')).toBeNull();
   });
 });
 

@@ -3,13 +3,14 @@ import { useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { useAuthStore } from '@/core/auth';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { EmptyState, ListGroup, ListRow, Screen, TextField, useBottomNavInset } from '@/shared/ui';
 
 import { TabHeader } from './tab-header';
 import { useAvailableModules } from './use-available-modules';
 
 export function AppsScreen() {
+  const colors = useColors();
   const modules = useAvailableModules();
   const bottomInset = useBottomNavInset();
   const [query, setQuery] = useState('');

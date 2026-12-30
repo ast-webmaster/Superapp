@@ -5,7 +5,7 @@ import { Pressable, TextInput, View } from 'react-native';
 import { AppError } from '@/core/errors';
 import { pickFile, type PickedFile } from '@/core/files';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText, Icon, IconButton, focusRing, useToast } from '@/shared/ui';
 
 import { checkAttachment } from '../utils/attachment-rules';
@@ -39,6 +39,7 @@ export function Composer({
   mic,
   listening = false,
 }: ComposerProps) {
+  const colors = useColors();
   const toast = useToast();
   const online = useIsOnline();
   const hasContent = value.trim().length > 0 || files.length > 0;
@@ -57,7 +58,7 @@ export function Composer({
     } catch (error) {
       toast.show({
         tone: 'danger',
-        message: error instanceof AppError ? error.message : 'Could not open the file. Try again.',
+        message: error instanceof AppError ? error.message : 'File tidak bisa dibuka. Coba lagi.',
       });
     }
   };
@@ -84,9 +85,9 @@ export function Composer({
         <TextInput
           value={value}
           onChangeText={onChangeText}
-          placeholder="Ask Lumina anything…"
+          placeholder="Tanya sesuatu tentang data Superapp…"
           placeholderTextColor={colors['ink-muted']}
-          aria-label="Message"
+          aria-label="Pertanyaan Anda"
           multiline
           maxLength={MAX_LENGTH}
           textAlignVertical="top"
@@ -94,12 +95,12 @@ export function Composer({
         />
         <View className="flex-row items-center justify-between">
           <View className="flex-row">
-            <IconButton icon="plus" size="sm" tone="gray" label="Attach file" onPress={attach} />
+            <IconButton icon="plus" size="sm" tone="gray" label="Lampirkan file" onPress={attach} />
             {mic}
           </View>
           <Pressable
             role="button"
-            aria-label="Send"
+            aria-label="Kirim"
             aria-disabled={!canSend}
             accessibilityState={{ disabled: !canSend }}
             disabled={!canSend}

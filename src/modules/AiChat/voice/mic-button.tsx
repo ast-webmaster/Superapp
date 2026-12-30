@@ -14,7 +14,7 @@ export function MicButton({ voice }: { voice: VoiceInput }) {
       tone="gray"
       active={voice.listening}
       disabled={!online && !voice.listening}
-      label={voice.listening ? 'Stop listening' : 'Start voice input'}
+      label={voice.listening ? 'Berhenti mendengarkan' : 'Tanya lewat suara'}
       onPress={() => (voice.listening ? voice.stop() : void voice.start())}
     />
   );

@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Superapp",
-    "slug": "superapp",
+    "name": "AST Superapp",
+    "slug": "ast-superapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "superapp",
-    "userInterfaceStyle": "light",
+    "scheme": "ast-superapp",
+    "userInterfaceStyle": "automatic",
     "android": {
-      "package": "com.gustierlsteam.superapp",
+      "package": "com.aststream.superapp",
       "versionCode": 9,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {

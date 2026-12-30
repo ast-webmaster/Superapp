@@ -33,7 +33,7 @@ export function UpdateBanner() {
               <Icon name="refresh" color="primary" />
             </View>
             <View className="min-w-0 flex-1" role="status" aria-live="polite" accessible>
-              <AppText variant="info-title">Update ready</AppText>
+              <AppText variant="module-title">Update ready</AppText>
               <AppText variant="caption" tone="muted">
                 Restart to use the latest version.
               </AppText>

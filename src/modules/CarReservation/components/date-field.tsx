@@ -30,7 +30,7 @@ export function DateField({ label, required, value, onChange, error, disabled }:
         onPress={() => setOpen(true)}
         className={clsx(
           'min-h-control flex-row items-center gap-3 rounded-lg border-2 bg-surface px-4',
-          error ? 'border-danger' : 'border-border',
+          error ? 'border-danger' : 'border-field-line',
           disabled && 'opacity-50',
           focusRing,
         )}>

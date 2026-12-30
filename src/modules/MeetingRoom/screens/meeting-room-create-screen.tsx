@@ -163,7 +163,7 @@ export function MeetingRoomCreateScreen() {
               onPress={() => setChoosingDate(true)}
               className={clsx(
                 'min-h-control flex-row items-center gap-3 rounded-lg border-2 bg-surface px-4',
-                errors.date ? 'border-danger' : 'border-border',
+                errors.date ? 'border-danger' : 'border-field-line',
                 focusRing,
               )}>
               <AppText className="min-w-0 flex-1">{formatDate(draft.date)}</AppText>

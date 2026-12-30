@@ -5,23 +5,14 @@ import { Pressable, View } from 'react-native';
 import { Alert, AppText, Badge, EmptyState, focusRing, Icon } from '@/shared/ui';
 import { formatCompactMoney, formatDate, formatMoney, formatMonth } from '@/shared/utils/format';
 
-import type { Achievement, AchievementGroup } from '../types';
+import type { Achievement, AchievementFigures, AchievementPerBranch } from '../types';
 import { GroupDealersSheet } from './group-dealers-sheet';
 import { formatPercent, formatSignedPercent } from './number';
 import { SectionTitle, Stat } from './section-title';
 import { ShareBar } from './share-bar';
 import { achievementBadge } from './status';
 
-interface Figures {
-  target: number;
-  achievement: number;
-  achievement_percentage: number | null;
-  linearity_percentage: number;
-  gap_percentage: number | null;
-  status: string;
-}
-
-function FiguresBlock({ figures }: { figures: Figures }) {
+function FiguresBlock({ figures }: { figures: AchievementFigures }) {
   return (
     <>
       <View className="flex-row gap-3">
@@ -41,29 +32,57 @@ function FiguresBlock({ figures }: { figures: Figures }) {
   );
 }
 
-function GroupCard({ group, onPress }: { group: AchievementGroup; onPress: () => void }) {
+function TargetCard({
+  name,
+  figures,
+  onPress,
+}: {
+  name: string;
+  figures: AchievementFigures;
+  /** Opens the dealers behind it. Without it the card is only read. */
+  onPress?: () => void;
+}) {
+  const badge = achievementBadge(figures.status);
+  const content = (
+    <>
+      <View className="flex-row items-start justify-between gap-3">
+        <AppText variant="caption-strong" numberOfLines={2} className="min-w-0 shrink">
+          {name}
+        </AppText>
+        <Badge size="sm" {...badge} />
+      </View>
+      <FiguresBlock figures={figures} />
+      {onPress ? (
+        <View className="flex-row items-center justify-between gap-2">
+          <AppText variant="caption" tone="muted">
+            Dealers behind this group
+          </AppText>
+          <Icon name="chevron-right" size={16} />
+        </View>
+      ) : null}
+    </>
+  );
+
+  if (!onPress) {
+    return (
+      <View
+        accessible
+        aria-label={`${name}, ${badge.label}, ${formatMoney(figures.achievement)} of ${formatMoney(figures.target)}`}
+        className="gap-3 rounded-xl bg-surface p-4 shadow-card">
+        {content}
+      </View>
+    );
+  }
   return (
     <Pressable
       role="button"
-      aria-label={`${group.group_name}, ${achievementBadge(group.status).label}, ${formatMoney(group.achievement)} of ${formatMoney(group.target)}. Show dealers`}
+      aria-label={`${name}, ${badge.label}, ${formatMoney(figures.achievement)} of ${formatMoney(figures.target)}. Show dealers`}
       onPress={onPress}
       className={clsx(
         'gap-3 rounded-xl bg-surface p-4 shadow-card active:bg-surface-gray',
         focusRing,
       )}>
-      <View className="flex-row items-start justify-between gap-3">
-        <AppText variant="caption-strong" numberOfLines={2} className="min-w-0 shrink">
-          {group.group_name}
-        </AppText>
-        <Badge size="sm" {...achievementBadge(group.status)} />
-      </View>
-      <FiguresBlock figures={group} />
-      <View className="flex-row items-center justify-between gap-2">
-        <AppText variant="caption" tone="muted">
-          Dealers behind this group
-        </AppText>
-        <Icon name="chevron-right" size={16} />
-      </View>
+      {content}
     </Pressable>
   );
 }
@@ -103,9 +122,10 @@ export function TargetView({ data }: { data: Achievement }) {
       ) : null}
       <SectionTitle title="Groups" />
       {groups.map((group) => (
-        <GroupCard
+        <TargetCard
           key={group.group_id}
-          group={group}
+          name={group.group_name}
+          figures={group}
           onPress={() => setDealers({ group: group.group_name, visible: true })}
         />
       ))}
@@ -113,6 +133,47 @@ export function TargetView({ data }: { data: Achievement }) {
         <EmptyState
           icon="chart"
           title="No groups yet"
+          description={`Nothing has been recorded for ${formatMonth(acuan.periode)}.`}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/** Sales this month against target, one card per branch. */
+export function BranchTargetView({ data }: { data: AchievementPerBranch }) {
+  const { summary, branches, acuan, meta } = data;
+
+  return (
+    <>
+      <View className="gap-3 rounded-xl bg-surface p-4 shadow-card">
+        <View className="flex-row items-start justify-between gap-3">
+          <View className="min-w-0 shrink gap-1">
+            <AppText variant="module-title" role="heading">
+              {formatMonth(acuan.periode)}
+            </AppText>
+            <AppText variant="caption" tone="muted">
+              {`Sales up to ${formatDate(acuan.tanggal)}, all brands. The tick marks where the month should be.`}
+            </AppText>
+          </View>
+          <Badge size="sm" {...achievementBadge(summary.status)} />
+        </View>
+        <FiguresBlock figures={summary} />
+      </View>
+      {!meta.has_target ? (
+        <Alert
+          tone="info"
+          message={`No target has been uploaded for ${formatMonth(acuan.periode)} yet.`}
+        />
+      ) : null}
+      <SectionTitle title="Branches" />
+      {branches.map((branch) => (
+        <TargetCard key={branch.branch_name} name={branch.branch_name} figures={branch} />
+      ))}
+      {branches.length === 0 ? (
+        <EmptyState
+          icon="chart"
+          title="No branches yet"
           description={`Nothing has been recorded for ${formatMonth(acuan.periode)}.`}
         />
       ) : null}

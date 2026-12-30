@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import type { ComponentRef, Ref } from 'react';
 import { ActivityIndicator, Pressable, type PressableProps } from 'react-native';
 
-import { colors, type ColorToken } from '@/shared/theme/tokens';
+import { type ColorToken } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 import { focusRing } from '../focus';
 import { pressScale } from '../press';
@@ -66,6 +67,7 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
+  const colors = useColors();
   const { container, tone, icon } = variants[variant];
   const { container: sizeContainer, icon: iconSize } = sizes[size];
   const inactive = disabled || loading;

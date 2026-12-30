@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { Alert, Button, EmptyState, Fab, Screen } from '@/shared/ui';
 import { formatSyncedAt } from '@/shared/utils/format';
 
@@ -18,6 +18,7 @@ import { meetingRoomRoutes } from '../navigation/routes';
 
 /** The rooms and who has them on one day. Opens on today. */
 export function MeetingRoomListScreen() {
+  const colors = useColors();
   const [date, setDate] = useState(todayIso);
   const online = useIsOnline();
   const { data, error, fetchStatus, dataUpdatedAt, isRefetching, refetch } = useMeetingRooms(date);

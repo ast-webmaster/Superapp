@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText, Badge, focusRing, Icon } from '@/shared/ui';
 import { formatDate, formatDateTime, formatMoney } from '@/shared/utils/format';
 
@@ -323,6 +323,7 @@ export function AttachmentsSection({
   /** The file being fetched, to show its row as busy. */
   pending: MarketingActivityFile | undefined;
 }) {
+  const colors = useColors();
   if (detail.attachments.length === 0) return null;
 
   return (

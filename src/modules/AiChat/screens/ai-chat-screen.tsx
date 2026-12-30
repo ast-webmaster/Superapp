@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FlatList, Keyboard, Platform, View } from 'react-native';
 
+import { useCurrentUser } from '@/core/auth';
 import type { PickedFile } from '@/core/files';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import {
@@ -21,6 +22,7 @@ import { FailedSendRow } from '../components/failed-send-row';
 import { PendingReply } from '../components/pending-reply';
 import { SessionSheet } from '../components/session-sheet';
 import { UserBubble } from '../components/user-bubble';
+import { Welcome } from '../components/welcome';
 import { useChatFile } from '../hooks/use-chat-file';
 import { useChatMessages } from '../hooks/use-chat-messages';
 import { useChatProgress } from '../hooks/use-chat-progress';
@@ -102,6 +104,7 @@ export function AiChatScreen() {
   const steps = useChatProgress(pending?.traceId ?? null);
   const files = useChatFile();
   const online = useIsOnline();
+  const user = useCurrentUser();
 
   const [text, setText] = useState('');
   const [draftFiles, setDraftFiles] = useState<PickedFile[]>([]);
@@ -189,7 +192,7 @@ export function AiChatScreen() {
   let body;
   if (loading) {
     body = (
-      <SkeletonGroup label="Loading the chat" className="flex-1 gap-4 px-5">
+      <SkeletonGroup label="Memuat chat" className="flex-1 gap-4 px-5">
         <Skeleton className="h-12 w-3/5 self-end rounded-xl" />
         <Skeleton className="h-28 w-4/5 rounded-xl" />
         <Skeleton className="h-12 w-1/2 self-end rounded-xl" />
@@ -199,8 +202,8 @@ export function AiChatScreen() {
     body = (
       <EmptyState
         icon="alert"
-        title={online ? 'Could not load this chat' : 'You are offline'}
-        description={online ? history.error.message : 'Connect to load this chat.'}
+        title={online ? 'Chat tidak bisa dimuat' : 'Anda sedang offline'}
+        description={online ? history.error.message : 'Sambungkan internet untuk memuat chat ini.'}
         className="flex-1">
         <Button variant="secondary" onPress={() => void history.refetch()}>
           Try again
@@ -208,14 +211,7 @@ export function AiChatScreen() {
       </EmptyState>
     );
   } else if (items.length === 0) {
-    body = (
-      <EmptyState
-        icon="ai"
-        title="Ask me anything"
-        description="Ask about your sales, stock or documents, or attach a file."
-        className="flex-1"
-      />
-    );
+    body = <Welcome name={user?.name} onChoose={choose} />;
   } else {
     body = (
       <FlatList
@@ -233,7 +229,7 @@ export function AiChatScreen() {
           !online && history.data ? (
             <Alert
               tone="warning"
-              message={`You are offline. Showing messages from ${syncedAt(history.dataUpdatedAt)}.`}
+              message={`Anda sedang offline. Menampilkan pesan dari ${syncedAt(history.dataUpdatedAt)}.`}
             />
           ) : undefined
         }
@@ -244,17 +240,17 @@ export function AiChatScreen() {
   return (
     <Screen>
       <TopAppBar
-        title="AI chat"
+        title="Superapp Assistant"
         actions={[
           {
             icon: 'history',
-            label: 'Chat history',
+            label: 'Riwayat chat',
             disabled: isPending,
             onPress: () => setHistoryOpen(true),
           },
           {
             icon: 'pencil',
-            label: 'New chat',
+            label: 'Chat baru',
             disabled: isPending || (activeUuid === null && !failedDraft),
             onPress: () => setActiveSession(null),
           },

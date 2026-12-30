@@ -2,10 +2,11 @@ import { clsx } from 'clsx';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { AppText, Badge, EmptyState, focusRing, Icon } from '@/shared/ui';
+import { AppText, Badge, EmptyState, focusRing, Icon, SegmentedControl } from '@/shared/ui';
 import { formatDate } from '@/shared/utils/format';
 
 import type { InactiveBranch, InactiveDealer, InactiveDealers } from '../types';
+import { groupByBrand } from './inactive-by-brand';
 import { formatNumber } from './number';
 import { SectionTitle } from './section-title';
 
@@ -76,8 +77,14 @@ function BranchCard({ branch, initiallyOpen }: { branch: InactiveBranch; initial
   );
 }
 
+const GROUPINGS = [
+  { value: 'branch', label: 'By branch' },
+  { value: 'brand', label: 'By brand' },
+] as const;
+
 /** Dealers that bought a brand group before but have been silent longer than that group allows. */
 export function InactiveView({ data }: { data: InactiveDealers }) {
+  const [grouping, setGrouping] = useState<'branch' | 'brand'>('branch');
   if (data.groups.length === 0) {
     return (
       <EmptyState
@@ -97,6 +104,8 @@ export function InactiveView({ data }: { data: InactiveDealers }) {
     );
   }
 
+  const cards = grouping === 'branch' ? data.branches : groupByBrand(data.branches);
+
   return (
     <>
       <AppText variant="caption" tone="muted">
@@ -110,13 +119,16 @@ export function InactiveView({ data }: { data: InactiveDealers }) {
           {`Limits: ${data.groups.map((group) => `${group.group} ${group.batas_label}`).join(', ')}`}
         </AppText>
       </View>
-      <SectionTitle title="Branches" />
-      {data.branches.map((branch) => (
-        <BranchCard
-          key={branch.branch}
-          branch={branch}
-          initiallyOpen={data.branches.length === 1}
-        />
+      <SegmentedControl
+        fullWidth
+        label="Group dealers"
+        options={GROUPINGS}
+        value={grouping}
+        onChange={(value) => setGrouping(value as 'branch' | 'brand')}
+      />
+      <SectionTitle title={grouping === 'branch' ? 'Branches' : 'Brands'} />
+      {cards.map((branch) => (
+        <BranchCard key={branch.branch} branch={branch} initiallyOpen={cards.length === 1} />
       ))}
     </>
   );

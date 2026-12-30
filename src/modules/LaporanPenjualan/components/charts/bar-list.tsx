@@ -1,11 +1,12 @@
 import { Animated, View } from 'react-native';
 
-import { colors, radiusPill, type ColorToken } from '@/shared/theme/tokens';
+import { radiusPill, type ColorToken } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText } from '@/shared/ui';
 import { formatMoney } from '@/shared/utils/format';
 
 import { Amount } from '../amount';
-import { useReveal } from './use-reveal';
+import { useReveal } from '@/shared/charts';
 
 export type BarItem = {
   key: string;
@@ -18,6 +19,7 @@ export type BarItem = {
 };
 
 function Bar({ item, max }: { item: BarItem; max: number }) {
+  const colors = useColors();
   const share = max > 0 ? (Math.max(item.value, 0) / max) * 100 : 0;
   const progress = useReveal(share, { layout: true });
 

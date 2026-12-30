@@ -1,10 +1,11 @@
 import { View } from 'react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 /** The pale blue glow in the top-right corner of the Home ground. Fill the parent with it, under the content. */
 export function GroundGlow() {
+  const colors = useColors();
   return (
     <View pointerEvents="none" aria-hidden className="absolute inset-x-0 top-0 h-104">
       <Svg width="100%" height="100%">

@@ -6,7 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { toAppError } from '@/core/errors';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
-import { colors, sizes } from '@/shared/theme/tokens';
+import { sizes } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import {
   Alert,
   AppText,
@@ -124,6 +125,7 @@ function GroupReport({ detail }: { detail: GroupDetail }) {
 }
 
 export function LaporanPenjualanGroupScreen() {
+  const colors = useColors();
   const { group } = useLocalSearchParams<{ group: string }>();
   const { bottom } = useSafeAreaInsets();
   const period = useLaporanPenjualanPeriod((state) => state.period);

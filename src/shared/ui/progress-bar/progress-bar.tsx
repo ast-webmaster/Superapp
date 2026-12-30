@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, Platform, View, type LayoutChangeEvent } from 'react-native';
 
 import { useReducedMotion } from '@/shared/hooks/use-reduced-motion';
-import { colors, radiusPill } from '@/shared/theme/tokens';
+import { radiusPill } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 const SWEEP_MS = 1200;
 /** The moving segment is this share of the track. */
@@ -21,6 +22,7 @@ export interface ProgressBarProps {
  * motion the segment stays still.
  */
 export function ProgressBar({ label, className }: ProgressBarProps) {
+  const colors = useColors();
   const reducedMotion = useReducedMotion();
   const [width, setWidth] = useState(0);
   const [position] = useState(() => new Animated.Value(0));

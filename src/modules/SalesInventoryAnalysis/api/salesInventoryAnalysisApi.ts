@@ -1,13 +1,19 @@
 import { apiClient } from '@/core/api';
 
 import type {
+  Achievement,
+  AchievementPerBranch,
   AnalysisFilters,
   AnalysisSelection,
-  Achievement,
-  DealerActivity,
+  Composition,
+  DealerList,
+  DealerMetric,
   GroupDealers,
   InactiveDealers,
   Inventory,
+  KpiSummary,
+  Ranking,
+  Tipe,
 } from '../types';
 
 const PATH = '/sales-inventory-analysis';
@@ -39,10 +45,39 @@ export const salesInventoryAnalysisApi = {
       })
     ).data,
 
-  dealerActivity: async (selection: AnalysisSelection, signal?: AbortSignal) =>
+  kpiSummary: async (tipe: Tipe, selection: AnalysisSelection, signal?: AbortSignal) =>
     (
-      await apiClient.get<DealerActivity>(`${PATH}/sales/dealer-activity`, {
-        query: selectionQuery(selection),
+      await apiClient.get<KpiSummary>(`${PATH}/sales/kpi-summary`, {
+        query: { tipe, ...selectionQuery(selection) },
+        signal,
+      })
+    ).data,
+
+  composition: async (tipe: Tipe, selection: AnalysisSelection, signal?: AbortSignal) =>
+    (
+      await apiClient.get<Composition>(`${PATH}/sales/composition`, {
+        query: { tipe, ...selectionQuery(selection) },
+        signal,
+      })
+    ).data,
+
+  ranking: async (tipe: Tipe, selection: AnalysisSelection, signal?: AbortSignal) =>
+    (
+      await apiClient.get<Ranking>(`${PATH}/sales/top`, {
+        query: { tipe, ...selectionQuery(selection) },
+        signal,
+      })
+    ).data,
+
+  dealerList: async (
+    metric: DealerMetric,
+    tipe: Tipe,
+    selection: AnalysisSelection,
+    signal?: AbortSignal,
+  ) =>
+    (
+      await apiClient.get<DealerList>(`${PATH}/sales/dealer-activity/list`, {
+        query: { metric, tipe, ...selectionQuery(selection) },
         signal,
       })
     ).data,
@@ -50,6 +85,14 @@ export const salesInventoryAnalysisApi = {
   achievement: async (selection: AnalysisSelection, signal?: AbortSignal) =>
     (
       await apiClient.get<Achievement>(`${PATH}/sales/achievement-vs-target`, {
+        query: selectionQuery(selection),
+        signal,
+      })
+    ).data,
+
+  achievementPerBranch: async (selection: AnalysisSelection, signal?: AbortSignal) =>
+    (
+      await apiClient.get<AchievementPerBranch>(`${PATH}/sales/achievement-per-branch`, {
         query: selectionQuery(selection),
         signal,
       })

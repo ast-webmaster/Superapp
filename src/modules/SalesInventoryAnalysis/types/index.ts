@@ -116,19 +116,15 @@ export type InactiveDealers = {
 
 export type ActivityPeriod = { label: string; start: string; end: string };
 
-export type ActivityComparison = {
-  current: ActivityPeriod;
-  previous: ActivityPeriod;
-  active: {
-    current: number;
-    previous: number;
-    change: number;
-    /** Percent, `null` when the previous period had no active dealer. */
-    growth: number | null;
-  };
-  new: number;
-  repeat: number;
-  lost: number;
+/** `monthly`: from the 1st to the reference date. `quarterly`: from the quarter's start. */
+export type Tipe = 'monthly' | 'quarterly';
+
+export type DealerGrowth = {
+  current: number;
+  previous: number;
+  change: number;
+  /** Percent, `null` when the previous period had no active dealer. */
+  growth: number | null;
 };
 
 export type ActivityTrendMonth = {
@@ -139,14 +135,85 @@ export type ActivityTrendMonth = {
   sales_per_dealer: number | null;
 };
 
-export type DealerActivity = {
-  acuan: { tanggal: string };
-  mom: ActivityComparison;
-  qoq: ActivityComparison;
+type Reference = { tanggal: string; periode: string; tipe: Tipe };
+
+/** The summary at the top of the Sales tab. `perubahan` is against `pembanding`, the same point of the period before. */
+export type KpiSummary = {
+  acuan: Reference;
+  pembanding: { tanggal: string; periode: string };
+  total_sales: number;
+  target: {
+    amount: number;
+    percentage: number;
+    gap_percentage: number | null;
+    status: string;
+    has_target: boolean;
+  };
+  total_qty: number;
+  sales_orders: number;
+  dealers: { active: DealerGrowth; new: number; repeat: number; lost: number };
   trend: ActivityTrendMonth[];
-  /** The same figures per calendar quarter, `trend_months` ÷ 3 of them; `key` is `2026-Q4`. */
-  trend_quarterly: ActivityTrendMonth[];
+  /** Percent change; for `target` points of percentage. `null` when there is nothing to compare. */
+  perubahan: {
+    total_sales: number | null;
+    target: number | null;
+    total_qty: number | null;
+    sales_orders: number | null;
+  };
   meta: { last_posting_date: string | null; scope: string; trend_months: number };
+};
+
+export type CompositionSlice = { name: string; sales: number; percentage: number };
+
+export type Composition = {
+  acuan: Reference;
+  total: number;
+  branches: CompositionSlice[];
+  brands: CompositionSlice[];
+};
+
+export type RankingRow = { kode: string; nama: string; total: number; percentage: number };
+
+export type Ranking = {
+  acuan: Reference;
+  total: number;
+  sales: RankingRow[];
+  customers: RankingRow[];
+};
+
+export type DealerMetric = 'active' | 'new' | 'repeat' | 'lost';
+
+export type ListedDealer = {
+  customer_code: string;
+  customer_name: string | null;
+  customer_city: string | null;
+  customer_group: string | null;
+  transaksi: number;
+  sales: number;
+};
+
+/** The dealers behind one tile. Sales are of `sales_period`: the one before for `lost`. */
+export type DealerList = {
+  metric: DealerMetric;
+  tipe: Tipe;
+  current: ActivityPeriod;
+  previous: ActivityPeriod;
+  active: DealerGrowth;
+  new: number;
+  repeat: number;
+  lost: number;
+  sales_period: string;
+  dealers: ListedDealer[];
+};
+
+export type AchievementFigures = {
+  target: number;
+  achievement: number;
+  /** `null` when there is no target. */
+  achievement_percentage: number | null;
+  linearity_percentage: number;
+  gap_percentage: number | null;
+  status: string;
 };
 
 export type AchievementGroup = {
@@ -185,13 +252,16 @@ export type Achievement = {
   acuan: { tanggal: string; periode: string };
   linearity_percentage: number;
   groups: AchievementGroup[];
-  summary: {
-    target: number;
-    achievement: number;
-    achievement_percentage: number | null;
-    linearity_percentage: number;
-    gap_percentage: number | null;
-    status: string;
-  };
+  summary: AchievementFigures;
+  meta: { last_posting_date: string | null; scope: string; has_target: boolean };
+};
+
+export type AchievementBranch = AchievementFigures & { branch_name: string };
+
+export type AchievementPerBranch = {
+  acuan: { tanggal: string; periode: string };
+  linearity_percentage: number;
+  branches: AchievementBranch[];
+  summary: AchievementFigures;
   meta: { last_posting_date: string | null; scope: string; has_target: boolean };
 };

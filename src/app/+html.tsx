@@ -1,13 +1,14 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 /**
  * The web document. `viewport-fit=cover` is what makes the safe-area insets available.
  * The context nodes carry the app's scripts and styles: without them the page never hydrates.
  */
 export default function Root({ children }: PropsWithChildren) {
+  const colors = useColors();
   const { bodyAttributes, bodyNodes, htmlAttributes, headNodes } = useServerDocumentContext();
 
   return (

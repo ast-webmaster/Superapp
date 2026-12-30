@@ -5,7 +5,7 @@ import { AppText } from '@/shared/ui';
 import { formatCompactMoney, formatMoney } from '@/shared/utils/format';
 
 import type { Bar } from '../series';
-import { Reveal } from './reveal';
+import { Reveal } from '@/shared/charts';
 
 const MAX_HEIGHT = 112;
 /** A day without sales still shows where it is. */

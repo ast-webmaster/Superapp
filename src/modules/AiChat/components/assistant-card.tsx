@@ -60,7 +60,7 @@ export function AssistantCard({
       {onChoose && chips.length > 0 ? (
         <View className="ml-8">
           <SuggestionChips
-            label={type && CANNOT_ANSWER.includes(type) ? 'Try asking:' : 'Follow-up questions'}
+            label={type && CANNOT_ANSWER.includes(type) ? 'Coba tanyakan:' : 'Pertanyaan lanjutan'}
             suggestions={chips}
             onChoose={onChoose}
           />
@@ -74,7 +74,7 @@ export function AssistantCard({
           loading={exporting}
           onPress={onExport}
           className="ml-8">
-          Download Excel
+          Unduh Excel
         </Button>
       ) : null}
     </View>

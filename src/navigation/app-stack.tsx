@@ -2,7 +2,7 @@ import { Stack } from 'expo-router/stack';
 
 import { useCan } from '@/core/permissions';
 import { morphScreenOptions } from '@/shared/motion/morph';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { renderTopAppBar } from '@/shared/ui';
 
 import { moduleManifests } from './registry';
@@ -27,6 +27,7 @@ export function AppStack() {
 }
 
 function AppStackScreens() {
+  const colors = useColors();
   const can = useCan();
 
   return (

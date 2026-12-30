@@ -19,10 +19,10 @@ interface MetaProps {
 function Meta({ title, value, align = 'start' }: MetaProps) {
   return (
     <View className={clsx('min-w-0 flex-1', align === 'end' && 'items-end')}>
-      <AppText variant="micro" tone="muted">
+      <AppText variant="label" tone="muted">
         {title}
       </AppText>
-      <AppText variant="micro" numberOfLines={1}>
+      <AppText variant="label" numberOfLines={1}>
         {value}
       </AppText>
     </View>
@@ -58,7 +58,7 @@ export function PriceApprovalCard({ item }: { item: PriceApprovalListItem }) {
             <View className="min-w-0 shrink gap-1">
               <Badge size="xs" {...statusBadge(item.status)} />
               {item.last_updated_tier ? (
-                <AppText variant="micro" tone="muted" numberOfLines={1}>
+                <AppText variant="label" tone="muted" numberOfLines={1}>
                   {sentenceCase(item.last_updated_tier)}
                 </AppText>
               ) : null}

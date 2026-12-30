@@ -35,14 +35,13 @@ export function useChatFile() {
   const onError = (error: unknown) =>
     toast.show({
       tone: 'danger',
-      message:
-        error instanceof AppError ? error.message : 'Could not download the file. Try again.',
+      message: error instanceof AppError ? error.message : 'File tidak bisa diunduh. Coba lagi.',
     });
 
   const attachment = useMutation({
     mutationFn: async (file: ChatAttachment) =>
       shareFile(
-        await withProgress(`Downloading ${file.name}`, () => aiChatApi.attachment(file.uuid)),
+        await withProgress(`Mengunduh ${file.name}`, () => aiChatApi.attachment(file.uuid)),
         file.name,
         MIME[file.extension.toLowerCase()] ?? 'application/octet-stream',
       ),
@@ -52,7 +51,7 @@ export function useChatFile() {
   const exported = useMutation({
     mutationFn: async (messageUuid: string) =>
       shareFile(
-        await withProgress('Preparing the Excel file', () => aiChatApi.exportMessage(messageUuid)),
+        await withProgress('Menyiapkan file Excel', () => aiChatApi.exportMessage(messageUuid)),
         exportFilename(new Date()),
         XLSX_MIME,
       ),

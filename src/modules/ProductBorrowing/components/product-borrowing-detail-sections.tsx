@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText, Badge, focusRing, Icon } from '@/shared/ui';
 import { formatDate, formatDateTime } from '@/shared/utils/format';
 
@@ -183,6 +183,7 @@ export function ItemsSection({ detail }: { detail: ProductBorrowingDetail }) {
 
 /** The printable document, fetched on the server. */
 export function PdfSection({ busy, onPress }: { busy: boolean; onPress: () => void }) {
+  const colors = useColors();
   return (
     <Section title="Files">
       <Pressable

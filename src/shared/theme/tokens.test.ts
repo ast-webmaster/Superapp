@@ -1,13 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { colors, radiusPill, sizes } from './tokens';
+import { colors, darkColors, darkOverrides, radiusPill, sizes } from './tokens';
 
 const css = readFileSync(join(process.cwd(), 'src/global.css'), 'utf8');
 
-function cssColors() {
+const darkStart = css.indexOf('@media (prefers-color-scheme: dark)');
+const lightCss = css.slice(0, darkStart);
+const darkCss = css.slice(darkStart);
+
+function cssColors(source: string) {
   const found: Record<string, string> = {};
-  for (const [, name, value] of css.matchAll(/--color-([a-z-]+):\s*([^;]+);/g)) {
+  for (const [, name, value] of source.matchAll(/--color-([a-z-]+):\s*([^;]+);/g)) {
     if (name && value && name !== '*') found[name] = value.trim();
   }
   return found;
@@ -15,7 +19,13 @@ function cssColors() {
 
 describe('design tokens', () => {
   it('keeps the native color values identical to global.css', () => {
-    expect(colors).toEqual(cssColors());
+    expect(colors).toEqual(cssColors(lightCss));
+  });
+
+  it('keeps the dark overrides identical to the dark block of global.css', () => {
+    expect(darkStart).toBeGreaterThan(0);
+    expect(darkOverrides).toEqual(cssColors(darkCss));
+    expect(Object.keys(darkColors)).toEqual(Object.keys(colors));
   });
 
   // react-native-css reads any line-height that reaches it through var() (which every
@@ -29,7 +39,6 @@ describe('design tokens', () => {
       heading: 24,
       title: 22,
       'module-title': 20,
-      'info-title': 20,
       body: 20,
       'body-strong': 20,
       caption: 20,
@@ -37,7 +46,6 @@ describe('design tokens', () => {
       button: 20,
       label: 16,
       'tile-title': 16,
-      micro: 12,
     };
     const found: Record<string, number> = {};
     for (const [, name, ratio] of css.matchAll(/--text-([a-z-]+)--line-height:\s*([^;]+);/g)) {

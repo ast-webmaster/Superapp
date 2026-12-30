@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { View, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, Defs, Line, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText } from '@/shared/ui';
 import {
   formatCompactMoney,
@@ -13,9 +13,7 @@ import {
 
 import type { DailyAmount } from '../../types';
 import { Amount } from '../amount';
-import { gridTicks } from './scale';
-import { smoothArea, smoothLine } from './smooth-path';
-import { Reveal } from './reveal';
+import { gridTicks, smoothArea, smoothLine, Reveal } from '@/shared/charts';
 
 const HEIGHT = 168;
 /** Room above the top gridline for its label. */
@@ -41,6 +39,7 @@ export interface AreaChartProps {
  * the adjust gestures.
  */
 export function AreaChart({ data, target, label, tone = 'default' }: AreaChartProps) {
+  const colors = useColors();
   const accent = tone === 'accent';
   const quiet = accent ? 'ink' : 'muted';
   const [width, setWidth] = useState(0);

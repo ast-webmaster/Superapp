@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 import { AppText, Badge, focusRing, Icon } from '@/shared/ui';
 import { formatDate, formatDateTime } from '@/shared/utils/format';
 
@@ -135,6 +135,7 @@ export function PlanSection({ detail }: { detail: SalesVisitationDetail }) {
 
 /** The proof photo of one side, fetched with the user's token. Only asked for once the screen shows it. */
 function ProofPhoto({ uuid, type }: { uuid: string; type: 'in' | 'out' }) {
+  const colors = useColors();
   const { data, isPending, isError, refetch } = useProofPhoto(uuid, type, true);
 
   return (

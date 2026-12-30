@@ -4,7 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInRight, SlideOutLeft } from 'react-native-reanimated';
 
 import { useReducedMotion } from '@/shared/hooks/use-reduced-motion';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 import { Button } from '../button/button';
 import { Icon, type IconName } from '../icon/icon';
@@ -111,6 +111,7 @@ function ConfirmSheet({
   onConfirm,
   onClose,
 }: ConfirmSheetProps) {
+  const colors = useColors();
   const [text, setText] = useState('');
   const [error, setError] = useState<string>();
   const [phase, setPhase] = useState<Phase>('ask');

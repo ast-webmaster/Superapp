@@ -8,7 +8,6 @@ const textVariants = {
   heading: 'text-heading',
   title: 'text-title',
   'module-title': 'text-module-title',
-  'info-title': 'text-info-title',
   body: 'text-body',
   'body-strong': 'text-body-strong',
   caption: 'text-caption',
@@ -16,8 +15,20 @@ const textVariants = {
   button: 'text-button',
   label: 'text-label',
   'tile-title': 'text-tile-title',
-  micro: 'text-micro',
 } as const;
+
+/** Three weights, each its own family: SemiBold titles, Medium emphasis and meta, Regular reading text. */
+const semibold = new Set<keyof typeof textVariants>([
+  'hero',
+  'avatar',
+  'display',
+  'heading',
+  'title',
+  'module-title',
+  'caption-strong',
+  'button',
+]);
+const regular = new Set<keyof typeof textVariants>(['body', 'tile-title']);
 
 const textTones = {
   ink: 'text-ink',
@@ -34,12 +45,11 @@ const textTones = {
 
 /** Each weight is its own family on native, so the variant picks the face, not `font-weight`. */
 function fontFamily(variant: keyof typeof textVariants, tone: keyof typeof textTones) {
-  return variant === 'body' ||
-    variant === 'tile-title' ||
-    tone === 'muted' ||
-    tone === 'on-ink-muted'
+  if (semibold.has(variant)) return 'font-sora-semibold';
+  // Quiet tones lighten emphasis and meta text to Regular; titles keep their weight.
+  return regular.has(variant) || tone === 'muted' || tone === 'on-ink-muted'
     ? 'font-sora'
-    : 'font-sora-semibold';
+    : 'font-sora-medium';
 }
 
 export interface AppTextProps extends TextProps {
@@ -51,6 +61,8 @@ export interface AppTextProps extends TextProps {
 export function AppText({ variant = 'body', tone = 'ink', className, ...props }: AppTextProps) {
   return (
     <Text
+      // Large system text would break fixed heights (tab bar, tiles, chart labels): cap it.
+      maxFontSizeMultiplier={1.3}
       className={clsx(fontFamily(variant, tone), textVariants[variant], textTones[tone], className)}
       {...props}
     />

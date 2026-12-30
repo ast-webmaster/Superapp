@@ -1,6 +1,7 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
 
 import { useAuthStore } from '@/core/auth';
+import { useThemeStore } from '@/core/theme';
 import { ConfirmProvider } from '@/shared/ui';
 
 import { ProfileScreen } from './profile-screen';
@@ -11,10 +12,13 @@ const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ router: { push: (href: string) => mockPush(href) } }));
 
 const signOut = jest.fn();
+const setPreference = jest.fn();
 
 beforeEach(() => {
   mockPush.mockReset();
   signOut.mockReset().mockResolvedValue(undefined);
+  setPreference.mockReset().mockResolvedValue(undefined);
+  useThemeStore.setState({ preference: 'system', setPreference });
   useAuthStore.setState({
     status: 'authenticated',
     user: {
@@ -74,5 +78,17 @@ describe('ProfileScreen', () => {
     // The confirm sheet comes after the trigger button.
     await userEvent.press(screen.getAllByRole('button', { name: 'Sign out' }).at(-1)!);
     expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the saved theme and saves a new choice', async () => {
+    await render(
+      <ConfirmProvider>
+        <ProfileScreen />
+      </ConfirmProvider>,
+    );
+
+    expect(screen.getByRole('radio', { name: 'System' })).toBeChecked();
+    await userEvent.press(screen.getByRole('radio', { name: 'Dark' }));
+    expect(setPreference).toHaveBeenCalledWith('dark');
   });
 });

@@ -12,13 +12,13 @@ const IMAGES = ['png', 'jpg', 'jpeg'];
 
 /** `null` when the file may be added, else the message to show. */
 export function checkAttachment(file: PickedFile, current: PickedFile[]): string | null {
-  if (current.length >= MAX_FILES) return 'You can attach up to 3 files.';
+  if (current.length >= MAX_FILES) return 'Anda bisa melampirkan hingga 3 file.';
   const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
   if (!ALLOWED.includes(extension)) {
-    return 'This file type is not supported. Use pdf, png, jpg, docx or xlsx.';
+    return 'Jenis file ini tidak didukung. Gunakan pdf, png, jpg, docx atau xlsx.';
   }
   if (file.size === null) return null;
-  if (IMAGES.includes(extension) && file.size > MAX_IMAGE_BYTES) return 'Images can be up to 5 MB.';
-  if (file.size > MAX_FILE_BYTES) return 'Files can be up to 10 MB.';
+  if (IMAGES.includes(extension) && file.size > MAX_IMAGE_BYTES) return 'Gambar maksimal 5 MB.';
+  if (file.size > MAX_FILE_BYTES) return 'File maksimal 10 MB.';
   return null;
 }

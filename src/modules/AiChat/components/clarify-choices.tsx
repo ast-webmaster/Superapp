@@ -22,13 +22,13 @@ export function ClarifyChoices({ options, onChoose }: ClarifyChoicesProps) {
   const [picked, setPicked] = useState<string | null>(null);
 
   return (
-    <View role="radiogroup" aria-label="Pick what you meant" className="gap-3">
+    <View role="radiogroup" aria-label="Pilih maksud Anda" className="gap-3">
       <View className="flex-row items-center gap-3">
         <View className="size-8 items-center justify-center rounded-pill bg-primary-soft">
           <Icon name="ai" color="primary" />
         </View>
         <View className="min-w-0 flex-1">
-          <AppText variant="body-strong">Pick what you meant</AppText>
+          <AppText variant="body-strong">Pilih maksud Anda</AppText>
           <AppText variant="caption" tone="muted">
             Or type your own question below.
           </AppText>
@@ -48,9 +48,7 @@ export function ClarifyChoices({ options, onChoose }: ClarifyChoicesProps) {
               onPress={() => setPicked(option)}
               className={clsx(
                 'min-h-touch flex-row items-center gap-3 rounded-lg border px-3 py-2',
-                selected
-                  ? 'border-ink bg-ink'
-                  : 'border-border bg-surface active:bg-surface-gray',
+                selected ? 'border-ink bg-ink' : 'border-border bg-surface active:bg-surface-gray',
                 focusRing,
               )}>
               <View
@@ -78,7 +76,7 @@ export function ClarifyChoices({ options, onChoose }: ClarifyChoicesProps) {
         onPress={() => {
           if (picked !== null) onChoose(picked);
         }}>
-        Send answer
+        Kirim jawaban
       </Button>
     </View>
   );

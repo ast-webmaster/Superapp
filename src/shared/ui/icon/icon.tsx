@@ -52,7 +52,8 @@ import Wallet from '@hugeicons/core-free-icons/Wallet01Icon';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react-native';
 import { View } from 'react-native';
 
-import { colors, type ColorToken } from '@/shared/theme/tokens';
+import { type ColorToken } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 const icons = {
   home: Home,
@@ -136,6 +137,7 @@ export function Icon({
   label,
   className,
 }: IconProps) {
+  const colors = useColors();
   const value = colors[color];
   const shapes: IconSvgElement = filled ? fillShapes(icons[name], value) : icons[name];
 

@@ -14,7 +14,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { useAuthStatus } from '@/core/auth';
-import { colors } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 import {
   CIRCLE_START_MS,
@@ -34,6 +34,7 @@ import { useSplashSequence } from './use-splash-sequence';
  * frame matches the native splash, so the hand-over does not flicker.
  */
 export function AnimatedSplashOverlay() {
+  const colors = useColors();
   const authStatus = useAuthStatus();
   const reduceMotion = useReducedMotion();
   const { phase, covered, start } = useSplashSequence(authStatus, reduceMotion);
@@ -93,8 +94,12 @@ export function AnimatedSplashOverlay() {
       <StatusBar style={covered ? 'auto' : 'light'} />
       <Animated.View
         style={[
-          styles.circle,
-          { width: circleSize, height: circleSize, borderRadius: circleSize / 2 },
+          {
+            backgroundColor: colors.surface,
+            width: circleSize,
+            height: circleSize,
+            borderRadius: circleSize / 2,
+          },
           circleStyle,
         ]}
       />
@@ -121,5 +126,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  circle: { backgroundColor: colors.surface },
 });

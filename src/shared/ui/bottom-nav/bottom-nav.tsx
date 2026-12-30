@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, radiusPill, sizes } from '@/shared/theme/tokens';
+import { radiusPill, sizes } from '@/shared/theme/tokens';
+import { useColors } from '@/shared/theme/use-colors';
 
 import { focusRing } from '../focus';
 import { Icon, type IconName } from '../icon/icon';
@@ -50,6 +51,7 @@ export function BottomNav({
   placement = 'floating',
   className,
 }: BottomNavProps) {
+  const colors = useColors();
   const { bottom } = useSafeAreaInsets();
   const floating = placement === 'floating';
 
